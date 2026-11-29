@@ -20,7 +20,7 @@ Screenshots from a real console (RGH, 480p 4:3), stock picture on the left, BACK
 |---|---|---|
 | Title screen | <img src="screens/title_off.png" width="400"> | <img src="screens/title_on.png" width="400"> |
 | Deathsmiles IIX / Arrange mode | <img src="screens/iix_off.png" width="400"> | <img src="screens/iix_on.png" width="400"> |
-| Arcade mode (4:3 game) | <img src="screens/arcade_off.png" width="400"> | <img src="screens/arcade_on.png" width="400"> |
+| Arcade mode (4:3 game) | <img src="screens/arcade_off_full.png" width="400"> | <img src="screens/arcade_on.png" width="400"> |
 
 In the IIX and Arrange modes, the left and right edges of the 16:9 playfield are cut off. Arcade mode is a 4:3 game drawn inside the 16:9 frame, so on a 4:3 screen it is small with black bars on all sides. With the zoom it fills the screen. The game's own screen settings in Arcade mode can adjust the picture further.
 
