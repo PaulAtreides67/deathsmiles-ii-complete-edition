@@ -1,0 +1,61 @@
+{
+  "name": "Deathsmiles IIX 360 wide mode (4:3 fill zoom)",
+  "version": "1.0",
+  "tu_sha1": "733bce5d1237624d3b4ca8996e7eb951ed9a0d0b",
+  "files": {
+    "default.xex": {
+      "tu_image_sha1": "fb1394636f6b8f92d154a27af64b0fd272baa32f",
+      "tu_image_size": 12582912,
+      "out_sha1": "900af13833c0b7b5915d68bc3458a75e21404f46",
+      "patch": "default.xexp",
+      "runs": [
+        {
+          "off": 1646468,
+          "len": 4,
+          "orig_sha1": "17a00f778b7a6f3a3ba4dc40a60cdf335cbc4eca",
+          "new": "483a673d"
+        },
+        {
+          "off": 1647120,
+          "len": 4,
+          "orig_sha1": "754cb5c9258922c1b2b04fd65267cfcec3348cbb",
+          "new": "483a64b1"
+        },
+        {
+          "off": 5473984,
+          "len": 244,
+          "orig_sha1": "727e540ff4fe4222e38e071ad468f3efec5f102c",
+          "new": "7d8802a69181fff8fb81ffd8fba1ffe0fbc1ffe8fbe1fff09421ff607cff3b787c7e1b784bc5975d3d6082b7814b17002f0a0000409a00583ba000003b8000007fa3eb78388100504bcbc1392f030000409a00143b800001a121005471290020408200203bbd00012f1d00044198ffd42f1c0000419a00603940000148000008394000023d6082b7914b17002f0a0002409a004480bf000080df00087ce5305054e8e8fe7ca542147cc8305090bf000090df000880bf000480df000c7ce5305054e8e8fe7ca542147cc8305090bf000490df000c382100a08181fff87d8803a6eb81ffd8eba1ffe0ebc1ffe8ebe1fff04e800020"
+        }
+      ]
+    },
+    "module/xbox360000.dll": {
+      "tu_image_sha1": "0ace1df5554cb16383363a26ab400e168b6349f1",
+      "tu_image_size": 14090240,
+      "out_sha1": "18d563d0334df595334cb28b14ec02982d95e8ba",
+      "patch": "module/xbox360000.dllp",
+      "runs": []
+    },
+    "module/xbox360100.dll": {
+      "tu_image_sha1": "eae92f8e456c7b4f81cf8c615ab5c45a1e62ec9f",
+      "tu_image_size": 16318464,
+      "out_sha1": "47801c6008d13c282aad7b20e5ec36917455a158",
+      "patch": "module/xbox360100.dllp",
+      "runs": []
+    },
+    "module/xbox360200.dll": {
+      "tu_image_sha1": "784d81e12ba693cecdf242b7605c879688e507d8",
+      "tu_image_size": 12517376,
+      "out_sha1": "d35552d65565d2ff5f1abbe992d9b51184af3362",
+      "patch": "module/xbox360200.dllp",
+      "runs": []
+    },
+    "module/xbox360300.dll": {
+      "tu_image_sha1": "32926344d18f627ecca2db1acd27240ba6c39ff3",
+      "tu_image_size": 16252928,
+      "out_sha1": "0e7c9231d47f555c9a999b18ff856b0f85f2a9e4",
+      "patch": "module/xbox360300.dllp",
+      "runs": []
+    }
+  }
+}
