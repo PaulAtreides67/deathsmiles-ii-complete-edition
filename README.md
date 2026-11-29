@@ -1,22 +1,24 @@
 # Deathsmiles IIX (Xbox 360) – 4:3 fill zoom
 
-A patch for the Xbox 360 version of **Deathsmiles IIX** that makes the 16:9 picture fill a 4:3 screen. On a 4:3 display (480p/480i "Normal" setting, or a CRT), the stock game draws its 16:9 picture letterboxed inside the 4:3 frame.
+Many of Cave's Xbox 360 releases use what's called a "Wide Mode" developed for 4:3 aspect ratio screens, in case someone wants to play the original arcade mode on a CRT, at 480i.
+It's clear that Deathsmiles 2's arcade mode was slapped in at the last minute, so it lacks many features like replay viewing, the initials entry screen, a training mode, and, last but not least, a Wide Mode.
+This patch corrects that. It makes the 16:9 picture fill a 4:3 screen. On a 4:3 display (480p/480i "Normal" setting, or a CRT), the stock game draws its 16:9 picture letterboxed inside the 4:3 frame.
 
-The patch is for **RGH/JTAG consoles** running the game from extracted files (a `default.xex` and a `module` folder). Only you can make the patched files, from your own copy of the game: this repository contains no game data.
+The patch is for **RGH/JTAG/softmod consoles** running the game from extracted files (a `default.xex` and a `module` folder). Only you can make the patched files, from your own copy of the game: this repository contains no game data.
 
 ## What changes in game
 
-| Before (stock 360 on 4:3) | After the patch (BACK held at boot) |
+| Before (stock 360 on 4:3) | After the patch (hold the BACK button at boot) |
 |---|---|
 | 16:9 picture letterboxed inside the 4:3 frame | Picture zoomed 4/3 to fill the 4:3 screen |
 | Black bars at top and bottom | No black bars; 1/8 of the picture is cut off the left and right sides |
-| — | Boot without BACK for the normal letterboxed picture |
+| — | Boot without holding the BACK button for the normal letterboxed picture |
 
-Hold **BACK** on any controller while the game boots, and keep holding it until the title screen. The picture fills the 4:3 screen. Boot without holding BACK for the normal letterboxed picture. The choice holds until the next boot.
+Hold the **BACK button** on any controller while the game boots, and keep holding it until the title screen. The picture fills the 4:3 screen. Boot without holding it for the normal letterboxed picture. The choice holds until the next boot.
 
-Known: the Xbox Guide is zoomed too while the zoom is on. The Guide is drawn into the same frame.
+Known issue: the Xbox Guide is zoomed too while the zoom is on. The Guide is drawn into the same frame, but still looks okay.
 
-Tested on real hardware (RGH, PAL console, 480p 4:3 over HDMI). The patcher output is byte-identical to the tested build.
+Tested on real hardware (RGH, PAL console, 480p 4:3 over HDMI and 480i over SCART cable). The patcher output is byte-identical to the tested build.
 
 ## How it works
 
