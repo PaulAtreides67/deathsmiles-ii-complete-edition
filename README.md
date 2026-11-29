@@ -1,5 +1,7 @@
 # Deathsmiles IIX (Xbox 360) – 4:3 fill zoom
 
+**DISCLAIMER: This is meant only if you desire to play Deathsmiles 2 Arcade on a 4:3 display at 480i. If you're playing the game on an HD display, over HDMI signal, at 720/1080p, you don't need this patch.**
+
 Many of Cave's Xbox 360 releases use what's called a "Wide Mode" developed for 4:3 aspect ratio screens, in case someone wants to play the original arcade mode on a CRT, at 480i.
 It's clear that Deathsmiles 2's arcade mode was slapped in at the last minute, so it lacks many features like replay viewing, the initials entry screen, a training mode, and, last but not least, a Wide Mode.
 This patch corrects that. It makes the 16:9 picture fill a 4:3 screen. On a 4:3 display (480p/480i "Normal" setting, or a CRT), the stock game draws its 16:9 picture letterboxed inside the 4:3 frame.
