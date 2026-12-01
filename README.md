@@ -8,6 +8,33 @@ This patch corrects that. It makes the 16:9 picture fill a 4:3 screen. On a 4:3 
 
 The patch is for **RGH/JTAG/softmod consoles** running the game from extracted files (a `default.xex` and a `module` folder). Only you can make the patched files, from your own copy of the game: this repository contains no game data.
 
+## Installation
+
+### What you need
+
+- A Windows PC with **Python 3** ([python.org](https://www.python.org/downloads/)). When you install it, tick **"Add python.exe to PATH"**.
+- Your game's files (the folder with `default.xex` and `module`).
+- The game's title update file `TU_11LK1UP_0000004000000.0000000000081`. It is on your console in `Content\0000000000000000\435A07D9\000B0000\`.
+
+### Steps
+
+1. **One time only:** open Command Prompt and type `pip install pycryptodome`, then press Enter.
+2. Download `ds2_wide-1.0.zip` from the [Releases](../../releases) page and unzip it.
+3. Copy the game folder from your console to your PC, and put the title update file inside it.
+4. Drag the game folder onto **`ds2_wide.bat`**. Wait until it says `Patched ... file(s)`.
+5. Copy `default.xex` and the `module` folder back to the console, replacing the old ones.
+6. In Aurora/FSD, **turn off the title update** for Deathsmiles IIX. It is now built into the game.
+
+### Playing
+
+Hold the **BACK button** on any controller while the game boots, and keep holding it until the title screen. The picture now fills the 4:3 screen. Boot without holding it for the normal letterboxed picture. The choice lasts until the next boot.
+
+### If something goes wrong
+
+- If a file isn't the version the patcher expects, it changes **nothing** and tells you which file.
+- Running it twice is safe: it says "already patched".
+- **To undo:** the originals are saved next to the patched files as `.bak`. Rename them back, and turn the title update on again.
+
 ## What changes in game
 
 | Before (stock 360 on 4:3) | After the patch (hold the BACK button at boot) |
@@ -26,45 +53,25 @@ Screenshots from a real console (RGH, 480p 4:3), stock picture on the left, BACK
 
 In the IIX and Arrange modes, the left and right edges of the 16:9 playfield are cut off. Arcade mode is a 4:3 game drawn inside the 16:9 frame, so on a 4:3 screen it is small with black bars on all sides. With the zoom it fills the screen. The game's own screen settings in Arcade mode can adjust the picture further.
 
-Hold the **BACK button** on any controller while the game boots, and keep holding it until the title screen. The picture fills the 4:3 screen. Boot without holding it for the normal letterboxed picture. The choice holds until the next boot.
-
 Known issue: the Xbox Guide is zoomed too while the zoom is on. The Guide is drawn into the same frame, but still looks okay.
 
 Tested on real hardware (RGH, PAL console, 480p 4:3 over HDMI and 480i over SCART cable). The patcher output is byte-identical to the tested build.
 
-## How it works
+## Technical details
+
+### How it works
 
 The game's statically linked D3D scaler-parameter function (title update address `0x82191E40`, 2 callers) gets wrapped by a small PowerPC cave at `0x825386C0`. When BACK was held at boot, the cave crops the scaler's source rectangle by 1/8 on every side. The cave checks pads 1-4 through the game's `XInputGetState`. The game itself draws nothing different.
 
 Title update 1.0.1.0 is built in. The patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards.
 
-## How to patch
+### Command line
 
-You need **Python 3.8+** and **pycryptodome**:
+`python ds2_wide.py "path\to\game folder" ["path\to\TU file"]`. Without the second argument, the patcher looks for the TU file in the game folder and next to the patcher.
 
-```
-pip install pycryptodome
-```
+The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG).
 
-You also need the title update file `TU_11LK1UP_0000004000000.0000000000081` (version 1.0.1.0). You can copy it from your console's `Content\0000000000000000\435A07D9\000B0000\` folder, or use your own backup.
-
-1. Copy the game's files to your PC (the folder with `default.xex` and `module`).
-2. Put the TU file in the game folder, or next to the patcher, or pass its path as the second argument.
-3. Drag the game folder onto `ds2_wide.bat`, or run
-   `python ds2_wide.py "path\to\game folder" "path\to\TU_11LK1UP_0000004000000.0000000000081"`.
-4. Copy the patched `default.xex` and `module` folder back to the console (replace the old ones).
-5. Disable the Deathsmiles IIX title update in Aurora/FSD, because it is now built in.
-
-The patcher:
-
-- checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) before writing anything. If any file is not the copy it expects, it changes **nothing** and tells you which file;
-- keeps a backup of every original next to it (`*.bak`), and does not overwrite an existing backup;
-- writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG);
-- can safely be run again (it says "already patched").
-
-**To undo:** rename the `.bak` files back over the patched files, and re-enable the title update.
-
-## Files
+### Files
 
 | File | Purpose |
 |---|---|
