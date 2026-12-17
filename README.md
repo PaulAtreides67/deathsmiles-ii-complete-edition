@@ -13,9 +13,9 @@ Everything was tested on a real Xbox 360.
 
 | | |
 |---|---|
-| <img src="screens/arcade_menu.png" width="400"><br>The Arcade menu now has **TRAINING MENU** and **REPLAY**. | <img src="screens/training_pause.png" width="400"><br>Training run: pause to restart or go back to the training menu. |
-| <img src="screens/replay_save.png" width="400"><br>After a run, save your replay to one of 9 slots. | <img src="screens/replay_list.png" width="400"><br>**REPLAY** lists your saved Arcade replays. Press A to watch one. |
-| <img src="screens/replay_play.png" width="400"><br>A saved run playing back. | |
+| <img src="screens/arcade_menu.png" width="400"><br>The Arcade menu now has **TRAINING MENU** and **REPLAY**. | <img src="screens/training_menu.png" width="400"><br>The Arcade training menu. |
+| <img src="screens/training_pause.png" width="400"><br>Training run: pause to restart or go back to the training menu. | <img src="screens/replay_save.png" width="400"><br>After a run, save your replay to one of 9 slots. |
+| <img src="screens/replay_list.png" width="400"><br>**REPLAY** lists your saved Arcade replays. Press A to watch one. | <img src="screens/replay_play.png" width="400"><br>A saved run playing back. |
 
 ## What's new
 
@@ -33,8 +33,9 @@ Choose **TRAINING MENU** in the Arcade menu. It works like the training mode in 
 | TOTAL ITEM | The total item count you start with. |
 | LIFE STOCK | Lives. |
 | BOMB STOCK | Bombs. |
+| GAME START | Play on the 1P or 2P side. |
 
-The stage starts straight away, with the right music and no chapter intro or story scene. When you clear it, you go back to the training menu. Pause the game for **RESUME**, **RESTART** or **PREVIOUS MENU**.
+The stage starts straight away with its own music, without the chapter title card (some stages still open with their short talk scene). When you clear it, you go back to the training menu. Pause the game for **RESUME**, **RESTART** or **PREVIOUS MENU**.
 
 Options that Arcade has no use for (the extra characters and stages, and the laser gauge) aren't in the list.
 
