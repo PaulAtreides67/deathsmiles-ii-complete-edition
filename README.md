@@ -2,7 +2,7 @@
 
 Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode, no replays, no Wide Mode for 4:3 screens, and auto-fire that sometimes gives up in the middle of a boss. This patch fixes all of that.
 
-- **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practise it.
+- **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practice it.
 - **Replays for Arcade.** Save a replay after your run and watch it later from the Arcade menu.
 - **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown.
 - **Full-screen mode for 4:3 TVs.** Hold BACK while the game starts and the picture fills a 4:3 screen or CRT.
