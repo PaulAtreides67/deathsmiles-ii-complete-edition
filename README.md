@@ -1,30 +1,74 @@
-# Deathsmiles IIX (Xbox 360) – full-screen mode for 4:3 TVs
+# Deathsmiles IIX (Xbox 360) – Quality of Life patch
 
-**You only need this if you play on a 4:3 screen, such as a CRT at 480i. On an HD TV at 720p or 1080p, you don't need it.**
+Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode, no replays, no Wide Mode for 4:3 screens, and auto-fire that sometimes gives up in the middle of a boss. This patch fixes all of that.
 
-Many of Cave's Xbox 360 games have a "Wide Mode" for people who play on a 4:3 screen or a CRT. Deathsmiles IIX doesn't. Its arcade mode feels like it was added at the last minute: it has no replays, no name entry, no training mode, and no Wide Mode. On a 4:3 screen, the game shows a small widescreen picture with black bars above and below it.
+- **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practise it.
+- **Replays for Arcade.** Save a replay after your run and watch it later from the Arcade menu.
+- **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown.
+- **Full-screen mode for 4:3 TVs.** Hold BACK while the game starts and the picture fills a 4:3 screen or CRT.
 
-This patch adds that missing mode. Hold BACK while the game starts and the picture fills your 4:3 screen.
+Everything was tested on a real Xbox 360.
 
 ## Screenshots
 
-Taken on a real Xbox 360 at 480p 4:3. Normal picture on the left, BACK held at startup on the right.
+| | |
+|---|---|
+| <img src="screens/arcade_menu.png" width="400"><br>The Arcade menu now has **TRAINING MENU** and **REPLAY**. | <img src="screens/training_pause.png" width="400"><br>Training run: pause to restart or go back to the training menu. |
+| <img src="screens/replay_save.png" width="400"><br>After a run, save your replay to one of 9 slots. | <img src="screens/replay_list.png" width="400"><br>**REPLAY** lists your saved Arcade replays. Press A to watch one. |
+| <img src="screens/replay_play.png" width="400"><br>A saved run playing back. | |
 
-| | Normal | With the patch |
+## What's new
+
+### Training mode (Arcade)
+
+Choose **TRAINING MENU** in the Arcade menu. It works like the training mode in Deathsmiles IIX mode, with options that fit Arcade:
+
+| Option | What it does |
+|---|---|
+| PLAYER TYPE | The character you play. Character select is skipped. |
+| FIELD | The stage: A, B, C, D, H, Final, or **H-Final** (H and then Final in one go, as in a normal game). |
+| STAGE | For B, C and D: play it as the 2nd, 3rd or 4th stage. Stages get harder the later you play them. |
+| POWER UP | Start powered up or not. |
+| ITEM | The item counter you start with. |
+| TOTAL ITEM | The total item count you start with. |
+| LIFE STOCK | Lives. |
+| BOMB STOCK | Bombs. |
+
+The stage starts straight away, with the right music and no chapter intro or story scene. When you clear it, you go back to the training menu. Pause the game for **RESUME**, **RESTART** or **PREVIOUS MENU**.
+
+Options that Arcade has no use for (the extra characters and stages, and the laser gauge) aren't in the list.
+
+### Replays (Arcade)
+
+Play a normal Arcade game. When it ends, the game offers to save a replay, just like the other modes do. To watch it, choose **REPLAY** in the Arcade menu and press A on the replay.
+
+The online **SCORE ATTACK** entry, which needed Xbox Live, is no longer in the Arcade menu.
+
+### Auto-fire fix
+
+In the original game, RB/LB auto-fire sometimes stops in Arcade mode, mostly in bosses with heavy slowdown. Holding the button then fires the focus shot, and you have to tap RT/LT instead. The patch fixes this.
+
+### Full-screen mode for 4:3 TVs
+
+**You only need this if you play on a 4:3 screen, such as a CRT at 480i. On an HD TV, leave it off.**
+
+Many of Cave's Xbox 360 games have a "Wide Mode" for 4:3 screens. Deathsmiles IIX doesn't, so on a 4:3 TV you get a small widescreen picture with black bars, and Arcade mode is tiny with bars all around.
+
+- **Hold BACK while the game starts** (on any controller) and keep holding it until the title screen. The picture fills the screen, with no black bars. A thin strip is cut off the left and right edges.
+- **Start without holding BACK** and the game looks the way it always did. Your choice lasts until you turn the game off.
+- In Arcade mode you can fine-tune the picture with the game's own screen settings.
+
+Known issue: while the zoom is on, the Xbox Guide is enlarged too. It still looks fine.
+
+Taken on a real Xbox 360 at 480p 4:3. Normal picture on the left, BACK held at startup on the right:
+
+| | Normal | Full screen |
 |---|---|---|
 | Title screen | <img src="screens/title_off.png" width="400"> | <img src="screens/title_on.png" width="400"> |
 | Deathsmiles IIX / Arrange mode | <img src="screens/iix_off.png" width="400"> | <img src="screens/iix_on.png" width="400"> |
 | Arcade mode | <img src="screens/arcade_off_full.png" width="400"> | <img src="screens/arcade_on.png" width="400"> |
 
-## What changes
-
-- **Hold BACK while the game starts** (on any controller) and keep holding it until the title screen. The picture is enlarged to fill the screen, with no black bars. A thin strip is cut off the left and right edges.
-- **Start without holding BACK** and the game looks the way it always did. Your choice lasts until you turn the game off.
-- **Arcade mode** is a 4:3 game shown inside the widescreen picture, so on a 4:3 TV it is tiny, with black bars all around. With the patch it fills the screen. You can fine-tune it with the game's own screen settings in Arcade mode.
-
-Known issue: while the zoom is on, the Xbox Guide is enlarged too. It still looks fine.
-
-Tested on a real console (RGH, PAL) at 480p over HDMI and at 480i over SCART.
+Tested at 480p over HDMI and at 480i over SCART.
 
 ## What you need
 
@@ -36,11 +80,13 @@ Tested on a real console (RGH, PAL) at 480p over HDMI and at 480i over SCART.
 ## How to install
 
 1. **First time only:** open Command Prompt, type `pip install pycryptodome` and press Enter.
-2. Download `ds2_wide-1.0.zip` from the [Releases](../../releases) page and unzip it.
+2. Download `ds2_qol-2.0.zip` from the [Releases](../../releases) page and unzip it.
 3. Copy the game folder from your console to your PC, and put the title update file inside it.
-4. Drag the game folder onto **`ds2_wide.bat`**. Wait until it says `Patched ... file(s)`.
+4. Drag the game folder onto **`ds2_qol.bat`**. Wait until it says `Patched ... file(s)`.
 5. Copy `default.xex` and the `module` folder back to your console, replacing the old ones.
 6. In Aurora or FSD, **turn off the title update** for Deathsmiles IIX. The patched game already includes it.
+
+**Already using the 1.0 wide-mode patch?** Just run the new patcher on the same folder. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those.
 
 ## If something goes wrong
 

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Deathsmiles IIX (Xbox 360) 4:3 fill zoom patcher.
+Deathsmiles IIX (Xbox 360) quality-of-life patcher (Arcade training + replays,
+auto-fire fix, 4:3 full-screen mode). Also upgrades a folder patched by 1.0.
 
 Usage:
-  python ds2_wide.py <game folder> [<TU file>]
+  python ds2_qol.py <game folder> [<TU file>]
 
 The game folder must hold default.xex and a module folder with the 4 module DLLs.
 The TU file is TU_11LK1UP_0000004000000.0000000000081 (title update 1.0.1.0).
@@ -24,7 +25,7 @@ from stfs import Stfs, walk  # noqa: E402
 from xexbuild import build_xex  # noqa: E402
 from xexpatch import apply_patch  # noqa: E402
 
-PATCH_JSON = os.path.join(HERE, "ds2_wide.json")
+PATCH_JSON = os.path.join(HERE, "ds2_qol.json")
 TU_MAGIC = b"LIVE"
 TU_NAME_HINT = "TU_11LK1UP_0000004000000.0000000000081"
 
@@ -39,8 +40,8 @@ def load_patch():
 
 
 def pause_if_bat(started_without_args):
-    # .bat sets DS2_WIDE_BAT=1 and pauses itself; avoid a double pause.
-    if os.environ.get("DS2_WIDE_BAT") == "1":
+    # .bat sets DS2_QOL_BAT=1 and pauses itself; avoid a double pause.
+    if os.environ.get("DS2_QOL_BAT") == "1":
         return
     if not started_without_args:
         return
@@ -53,7 +54,7 @@ def pause_if_bat(started_without_args):
 
 
 def usage():
-    print("Usage: python ds2_wide.py <game folder> [<TU file>]")
+    print("Usage: python ds2_qol.py <game folder> [<TU file>]")
     print("  <game folder>: folder holding default.xex and module\\")
     print("  <TU file>: optional path to %s" % TU_NAME_HINT)
 
@@ -169,6 +170,17 @@ def decide_file(key, info, game_dir, patch_bytes):
     bak_note = ""
     if os.path.exists(bak):
         bak_note = " If a %s.bak exists, the .bak may be the original." % os.path.basename(path)
+
+    if file_sha1 in info.get("old_out_sha1", []):
+        # An older version of this patch: rebuild from the original kept in the .bak.
+        if not os.path.exists(bak):
+            return {"status": "ERROR", "key": key, "path": path,
+                    "reason": ("%s: patched by an older version of this patch, and the original "
+                               "%s.bak is missing. Put the original file back first."
+                               % (key, os.path.basename(path)))}
+        with open(bak, "rb") as f:
+            data = f.read()
+        bak_note = " (read from %s.bak, left from the older patch)" % os.path.basename(path)
 
     try:
         hdr, image, pinfo = apply_patch(data, patch_bytes)
@@ -327,8 +339,8 @@ def main(argv):
         print("Next steps on the console:")
         print("  1. Copy default.xex and the module folder back to the game folder on the console.")
         print("  2. Disable the Deathsmiles IIX title update in Aurora/FSD, because it is now built in.")
-        print("  3. Hold BACK on any controller while the game boots (until the title screen) for 4:3 fill.")
-        print("     Boot without BACK for the normal letterboxed picture.")
+        print("  3. Arcade mode now has TRAINING MENU and REPLAY in its menu.")
+        print("  4. For a 4:3 TV: hold BACK on any controller while the game boots (until the title screen).")
         return 0
 
     except KeyboardInterrupt:
