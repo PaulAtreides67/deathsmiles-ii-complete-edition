@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
 Deathsmiles IIX (Xbox 360) quality-of-life patcher (Arcade training + replays,
-auto-fire fix, 4:3 full-screen mode). Also upgrades a folder patched by 1.0.
+arrange music, auto-fire fix, 4:3 full-screen mode). Also upgrades a folder
+patched by 1.0 or 2.0.
 
 Usage:
   python ds2_qol.py <game folder> [<TU file>]
 
-The game folder must hold default.xex and a module folder with the 4 module DLLs.
+The game folder must hold default.xex, a module folder with the 4 module DLLs and
+the res folder (its arrange music is copied into 4 new files for Arcade mode).
 The TU file is TU_11LK1UP_0000004000000.0000000000081 (title update 1.0.1.0).
 If the TU file is not given, the patcher looks in the game folder, then next to
 this script, for a file whose name starts with TU_ and begins with magic LIVE.
@@ -21,6 +23,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+from dsdpkg import build_pkg  # noqa: E402
 from stfs import Stfs, walk  # noqa: E402
 from xexbuild import build_xex  # noqa: E402
 from xexpatch import apply_patch  # noqa: E402
@@ -55,7 +58,7 @@ def pause_if_bat(started_without_args):
 
 def usage():
     print("Usage: python ds2_qol.py <game folder> [<TU file>]")
-    print("  <game folder>: folder holding default.xex and module\\")
+    print("  <game folder>: folder holding default.xex, module\\ and res\\")
     print("  <TU file>: optional path to %s" % TU_NAME_HINT)
 
 
@@ -255,6 +258,37 @@ def decide_file(key, info, game_dir, patch_bytes):
     return {"status": "CLEAN", "key": key, "path": path, "data": data, "out": out}
 
 
+def decide_res(key, info, game_dir):
+    """One of the new res files: an Arcade package with its music replaced by the game's arrange music."""
+    path = file_path(game_dir, key)
+    if os.path.isfile(path):
+        with open(path, "rb") as f:
+            if sha1(f.read()) == info["out_sha1"]:
+                return {"status": "PATCHED", "key": key, "path": path}
+
+    src = {}
+    for part in ("base", "donor", "extra"):
+        if part not in info:
+            continue
+        name = info[part]["file"]
+        p = file_path(game_dir, name)
+        if not os.path.isfile(p):
+            return {"status": "ERROR", "key": key, "path": path,
+                    "reason": "missing file: %s (the patch needs the game's whole res folder)" % p}
+        with open(p, "rb") as f:
+            src[part] = f.read()
+        if sha1(src[part]) != info[part]["sha1"]:
+            return {"status": "ERROR", "key": key, "path": path,
+                    "reason": "%s: not the original file of the game (changed or damaged copy)" % name}
+
+    out = build_pkg(src["base"], src["donor"], info["swap"], src.get("extra"))
+    if sha1(out) != info["out_sha1"]:
+        return {"status": "ERROR", "key": key, "path": path,
+                "reason": "%s: built output sha1 mismatch (got %s, expected %s)"
+                          % (key, sha1(out), info["out_sha1"])}
+    return {"status": "CLEAN", "key": key, "path": path, "out": out, "new_file": True}
+
+
 def main(argv):
     started_without_args = len(argv) < 2
     try:
@@ -305,6 +339,14 @@ def main(argv):
             decisions.append(dec)
             # drop patch bytes reference not needed? keep for simplicity; small.
 
+        for key, info in patch["res"].items():
+            try:
+                dec = decide_res(key, info, game_dir)
+            except Exception as e:
+                dec = {"status": "ERROR", "key": key, "path": file_path(game_dir, key),
+                       "reason": "%s: %s" % (key, e)}
+            decisions.append(dec)
+
         errors = [d for d in decisions if d["status"] == "ERROR"]
         if errors:
             for d in errors:
@@ -318,8 +360,9 @@ def main(argv):
             return 0
 
         # Step 5: write. Never delete the current file before the new one is safely on disk.
+        # The new res files go first: the patched game needs them.
         written = []
-        for d in decisions:
+        for d in sorted(decisions, key=lambda d: not d["key"].startswith("res/")):
             if d["status"] != "CLEAN":
                 print("%s: already patched" % d["key"])
                 continue
@@ -328,19 +371,22 @@ def main(argv):
             tmp = path + ".tmp"
             with open(tmp, "wb") as f:
                 f.write(d["out"])
-            if not os.path.exists(bak):
+            if not d.get("new_file") and not os.path.exists(bak):
                 os.replace(path, bak)
             os.replace(tmp, path)
             written.append(d["key"])
-            print("%s: patched" % d["key"])
+            print("%s: %s" % (d["key"], "created" if d.get("new_file") else "patched"))
 
         print("")
         print("Patched %d file(s)." % len(written))
         print("Next steps on the console:")
-        print("  1. Copy default.xex and the module folder back to the game folder on the console.")
+        print("  1. Copy default.xex, the module folder and the new res files (%s)"
+              % ", ".join(os.path.basename(k) for k in patch["res"]))
+        print("     back to the game folder on the console.")
         print("  2. Disable the Deathsmiles IIX title update in Aurora/FSD, because it is now built in.")
         print("  3. Arcade mode now has TRAINING MENU and REPLAY in its menu.")
-        print("  4. For a 4:3 TV: hold BACK on any controller while the game boots (until the title screen).")
+        print("  4. Arrange music: Arcade menu -> OPTION -> GAME SETTING -> ARRANGE MUSIC (needs the DLC).")
+        print("  5. For a 4:3 TV: hold BACK on any controller while the game boots (until the title screen).")
         return 0
 
     except KeyboardInterrupt:

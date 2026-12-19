@@ -6,7 +6,7 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. Only `default.xex` and `module/xbox360000.dll` (the Arcade engine) get code changes; the other three modules are the title-updated originals.
 
-The patcher output is byte-identical to the build tested on hardware (2.0 = training test 25).
+The patcher output is byte-identical to the build tested on hardware (2.1 = training test 27).
 
 ### Full-screen mode (`default.xex`)
 
@@ -22,6 +22,12 @@ The game's statically linked D3D scaler-parameter function (title update address
 
 Arcade already had a replay object (`pm+0x240C`, buffer `ctx+0x8128`) and shares the save/list UI with X mode (`DSAC` files), but it passed replay length 0 to ctx vfn `0x28` (`li r6,0` at `0x881B5AE4`), never entered the save hand-off state, and never opened replay blocks. The patch passes the length, routes the end of a normal run (state 8) through the hand-off state, restores X mode's two block calls (game task init and between stages, vfn 8), points the REPLAY row at the replay list (ranking scene subtype 3) and plays the chosen file with play type 2.
 
+### Arrange music
+
+- `default.xex`: the Arcade game settings get an ARRANGE MUSIC row. It uses the same settings byte as X mode (`+0x50`, copied to `ctx+0x508290` at run setup) and the same DLC flag (`ctx+0x508240`).
+- `xbox360000.dll`: with the setting on and the DLC present, the scene loader (`0x881D52FC`) opens `DSD501/512/513/514.bin` instead of `DSD301/312/313/314.bin`. The character select song is an extra pair of sound bank resources (ids `0x413`/`0x414`) loaded with scene 2, and its start moves behind that load.
+- The 4 new packages are built on the PC by `dsdpkg.py` from the player's own files: the Arcade package with its music banks replaced by those of the matching arrange package (`DSD052/053/054/058`); `DSD513` also gets the two select banks from `DSD056`. Sources and results are checked by SHA-1. No original `res` file is changed.
+
 ### Auto-fire
 
 The RB/LB auto-fire pattern (RB 3 on/1 off, LB 1 on/3 off) is driven by a per-frame counter (`0x88307CE0`). During slowdown the game logic only reads input every other frame, always on the same phase, so it could see "off" every time. The counter now advances once per logic step.
@@ -30,7 +36,7 @@ The RB/LB auto-fire pattern (RB 3 on/1 off, LB 1 on/3 off) is driven by a per-fr
 
 `python ds2_qol.py "path\to\game folder" ["path\to\TU file"]`. Without the second argument, the patcher looks for the TU file in the game folder and next to the patcher.
 
-The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
+The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0 or 2.0 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
 
 ## Files
 
@@ -39,6 +45,7 @@ The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DL
 | `ds2_qol.py` | the patcher |
 | `ds2_qol.bat` | drag-and-drop launcher for Windows |
 | `ds2_qol.json` | patch data: TU hash, per-file hashes, and image patch runs |
+| `dsdpkg.py` | reads and builds the game's `res/DSDnnn.bin` packages |
 | `stfs.py`, `lzx.py`, `xexcommon.py`, `xexpatch.py`, `xexbuild.py`, `xexverify.py` | STFS, LZX, and XEX2 format support |
 
 ## Credits

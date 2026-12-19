@@ -1,9 +1,10 @@
 # Deathsmiles IIX (Xbox 360) – Quality of Life patch
 
-Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode, no replays, no Wide Mode for 4:3 screens, and auto-fire that sometimes gives up in the middle of a boss. This patch fixes all of that.
+Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode, no replays, no arrange music, no Wide Mode for 4:3 screens, and auto-fire that sometimes gives up in the middle of a boss. This patch fixes all of that.
 
 - **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practice it.
 - **Replays for Arcade.** Save a replay after your run and watch it later from the Arcade menu.
+- **Arrange music for Arcade.** Play Arcade mode with the arranged soundtrack (needs the game's arrange music DLC).
 - **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown.
 - **Full-screen mode for 4:3 TVs.** Hold BACK while the game starts and the picture fills a 4:3 screen or CRT.
 
@@ -16,6 +17,7 @@ Everything was tested on a real Xbox 360.
 | <img src="screens/arcade_menu.png" width="400"><br>The Arcade menu now has **TRAINING MENU** and **REPLAY**. | <img src="screens/training_menu.png" width="400"><br>The Arcade training menu. |
 | <img src="screens/training_pause.png" width="400"><br>Training run: pause to restart or go back to the training menu. | <img src="screens/replay_save.png" width="400"><br>After a run, save your replay to one of 9 slots. |
 | <img src="screens/replay_list.png" width="400"><br>**REPLAY** lists your saved Arcade replays. Press A to watch one. | <img src="screens/replay_play.png" width="400"><br>A saved run playing back. |
+| <img src="screens/arrange_music.png" width="400"><br>**ARRANGE MUSIC** in the Arcade game settings. | |
 
 ## What's new
 
@@ -45,6 +47,12 @@ Play a normal Arcade game. When it ends, the game offers to save a replay, just 
 
 The online **SCORE ATTACK** entry, which needed Xbox Live, is no longer in the Arcade menu.
 
+### Arrange music (Arcade)
+
+In the Arcade menu, go to **OPTION**, then **GAME SETTING**, and turn **ARRANGE MUSIC** on. Arcade mode then plays the arranged soundtrack from Deathsmiles IIX mode, from the character select onwards. Turn it off to get the normal Arcade music back. Use **FILE SAVE** in the OPTION menu to keep your choice for next time.
+
+You need the game's **arrange music DLC** installed, just like in Deathsmiles IIX mode. Without it, the setting stays off.
+
 ### Auto-fire fix
 
 In the original game, RB/LB auto-fire sometimes stops in Arcade mode, mostly in bosses with heavy slowdown. Holding the button then fires the focus shot, and you have to tap RT/LT instead. The patch fixes this.
@@ -73,27 +81,28 @@ Tested at 480p over HDMI and at 480i over SCART.
 
 ## What you need
 
-- An **RGH/JTAG** Xbox 360 that runs the game from extracted files: a `default.xex` file and a `module` folder.
+- An **RGH/JTAG** Xbox 360 that runs the game from extracted files: a `default.xex` file, a `module` folder and a `res` folder.
 - **Your own copy of the game.** This download contains no game files. The patcher changes the files you already have.
 - The game's title update file, `TU_11LK1UP_0000004000000.0000000000081`. You'll find it on your console in `Content\0000000000000000\435A07D9\000B0000\`.
+- For the arrange music only: the game's arrange music DLC, installed on your console.
 - A Windows PC with **Python 3** ([python.org](https://www.python.org/downloads/)). When you install it, tick **"Add python.exe to PATH"**.
 
 ## How to install
 
 1. **First time only:** open Command Prompt, type `pip install pycryptodome` and press Enter.
-2. Download `ds2_qol-2.0.zip` from the [Releases](../../releases) page and unzip it.
-3. Copy the game folder from your console to your PC, and put the title update file inside it.
+2. Download `ds2_qol-2.1.zip` from the [Releases](../../releases) page and unzip it.
+3. Copy the whole game folder (about 1.2 GB) from your console to your PC, and put the title update file inside it.
 4. Drag the game folder onto **`ds2_qol.bat`**. Wait until it says `Patched ... file(s)`.
-5. Copy `default.xex` and the `module` folder back to your console, replacing the old ones.
+5. Copy `default.xex` and the `module` folder back to your console, replacing the old ones. Also copy the 4 new files `DSD501.bin`, `DSD512.bin`, `DSD513.bin` and `DSD514.bin` from the `res` folder into `res` on your console.
 6. In Aurora or FSD, **turn off the title update** for Deathsmiles IIX. The patched game already includes it.
 
-**Already using the 1.0 wide-mode patch?** Just run the new patcher on the same folder. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those.
+**Already using version 1.0 or 2.0?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those.
 
 ## If something goes wrong
 
 - If one of your files isn't the version the patcher expects, it changes **nothing** and tells you which file is wrong.
 - Running it a second time is safe. It just says "already patched".
-- **To undo it:** your original files are kept next to the new ones, ending in `.bak`. Rename them back, then turn the title update on again.
+- **To undo it:** your original files are kept next to the new ones, ending in `.bak`. Rename them back, then turn the title update on again. You can also delete the 4 new files in `res` (`DSD501`, `DSD512`, `DSD513`, `DSD514`).
 
 ## Credits
 
