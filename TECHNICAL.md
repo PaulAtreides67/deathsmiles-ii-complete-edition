@@ -4,9 +4,9 @@ For players, everything you need is in the [README](README.md).
 
 ## What is patched
 
-Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. Only `default.xex` and `module/xbox360000.dll` (the Arcade engine) get code changes; the other three modules are the title-updated originals.
+Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes; `module/xbox360200.dll` is the title-updated original.
 
-The patcher output is byte-identical to the build tested on hardware (2.2 = training test 29).
+The patcher output is byte-identical to the build tested on hardware (2.3 = training test 31).
 
 ### Full-screen mode (`default.xex`)
 
@@ -18,9 +18,13 @@ The game's statically linked D3D scaler-parameter function (title update address
 - The Arcade menu's SCORE ATTACK row is replaced by TRAINING MENU (opens the training scene) and a REPLAY row is added (6 rows).
 - In `xbox360000.dll` (cave at `0x881EC000`), play type 5 (training) applies the settings: every stage-order entry is set to the chosen field, each field starts in its normal chapter slot (stage-order vtable slot `0x28` + the stage load hook; H/Final preload the `music2` bank), the stage start (`0x8803E610`) sets item counters, power-up, lives and bombs instead of halving the total, and hides NOW LOADING. Character select is skipped (the select UI's curtain calls are replayed), the run starts without the chapter card (complete mode 2), and a clear ends the run the way X mode's training does.
 
-### Boss start
+### Boss start (Arcade)
 
 With BOSS set to Boss, the stage start (hook at `0x880C3868`) runs only the stage's camera path and the enemy check, with no game steps or drawing, until the camera reaches the boss (path distance A 6815, B 10560, C 2787, D 4440). Enemies passed on the way are not created (hook on the create call `0x880369C0`); the boss is kept and created on arrival. Field D's boss is created by the camera path itself. If the boss isn't reached within 15 seconds or 20000 steps, the stage simply goes on from where it got to. H and Final are not supported.
+
+### Boss start (X and Arrange)
+
+The same method in `xbox360100.dll` / `xbox360300.dll` (scan calls at `0x88133DA8` / `0x88130F88`), for Fields A-F: path distance A 6815, B 10560, C 2787, D 4530, E 2909, F 5995. On a boss start, the opening talks of Fields A and D are left out, and the calls the game makes at the end of a talk are made instead. In `default.xex` (cave `0x82599400`), both training lists get a BOSS row under RANK, using a row id the mode has no use for (X 10, Arrange 9) and a spare word of the training settings (`ctx+0xC0`). The BOSS row has its own Japanese help line in all three modes. Final and Final EX are not supported.
 
 ### Arcade replays
 
@@ -34,13 +38,17 @@ Arcade already had a replay object (`pm+0x240C`, buffer `ctx+0x8128`) and shares
 
 ### Auto-fire
 
-The RB/LB auto-fire pattern (RB 3 on/1 off, LB 1 on/3 off) is driven by a per-frame counter (`0x88307CE0`). During slowdown the game logic only reads input every other frame, always on the same phase, so it could see "off" every time. The counter now advances once per logic step.
+The RB/LB auto-fire pattern (RB 3 on/1 off, LB 1 on/3 off) is driven by a per-frame counter (`0x88307CE0`). During slowdown the game logic only reads input every other frame, always on the same phase, so it could see "off" every time. The counter now advances once per logic step. X and Arrange have the same fault and get the same fix (counters `0x8855334C` / `0x88543384`).
+
+### Stage Clear card
+
+The stage-end task loads the card's scene ("complete": 7 in X and Arrange, 6 in Arcade) and starts the card about 2 seconds later without checking that the load is over. The card update call in each module now goes through a wait in `default.xex` (`0x8259A280`): as long as the card hasn't started and the scene is still loading, it reports "running". After 900 frames it stops waiting and the card starts anyway.
 
 ## Command line
 
 `python ds2_qol.py "path\to\game folder" ["path\to\TU file"]`. Without the second argument, the patcher looks for the TU file in the game folder and next to the patcher.
 
-The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0, 2.0 or 2.1 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
+The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0, 2.0, 2.1 or 2.2 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
 
 ## Files
 

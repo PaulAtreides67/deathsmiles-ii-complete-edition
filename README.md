@@ -2,10 +2,12 @@
 
 Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode, no replays, no arrange music, no Wide Mode for 4:3 screens, and auto-fire that sometimes gives up in the middle of a boss. This patch fixes all of that.
 
-- **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practice it. You can also **start right at the boss**.
+- **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practice it.
+- **Boss practice in every mode.** The training menus of Arcade, Deathsmiles IIX and Arrange mode can now **start you right at the boss**.
 - **Replays for Arcade.** Save a replay after your run and watch it later from the Arcade menu.
 - **Arrange music for Arcade.** Play Arcade mode with the arranged soundtrack (needs the game's arrange music DLC).
-- **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown.
+- **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown, in any of the three modes.
+- **Stage Clear screen fix.** The pictures on the Stage Clear screen no longer show up late, in any of the three modes.
 - **Full-screen mode for 4:3 TVs.** Hold BACK while the game starts and the picture fills a 4:3 screen or CRT.
 
 Everything was tested on a real Xbox 360.
@@ -14,9 +16,9 @@ Everything was tested on a real Xbox 360.
 
 | | |
 |---|---|
-| **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. You can even start at the boss. | **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run from the Arcade menu and watch it. |
+| **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. | **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run from the Arcade menu and watch it. |
 | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. | **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. |
-| **Full-screen Arcade on 4:3 TVs (480i/480p)**<br><img src="screens/full_screen.gif" width="400"><br>Hold BACK while the game starts and the black bars are gone. | |
+| **Full-screen Arcade on 4:3 TVs (480i/480p)**<br><img src="screens/full_screen.gif" width="400"><br>Hold BACK while the game starts and the black bars are gone. | **Boss practice in every mode**<br><img src="screens/boss_practice.gif" width="400"><br>Straight from the training menu to the boss, here in Deathsmiles IIX mode. |
 
 Recorded on a real Xbox 360, with loading times cut. The 4:3 clip is made from HD footage to show the difference; photos of the real thing are [further down](#full-screen-mode-for-43-tvs).
 
@@ -31,7 +33,7 @@ Choose **TRAINING MENU** in the Arcade menu. It works like the training mode in 
 | PLAYER TYPE | The character you play. Character select is skipped. |
 | FIELD | The stage: A, B, C, D, H, Final, or **H-Final** (H and then Final in one go, as in a normal game). |
 | STAGE | For B, C and D: play it as the 2nd, 3rd or 4th stage. Stages get harder the later you play them. |
-| BOSS | **Start** plays the stage from the beginning. **Boss** takes you straight to the boss. Available on Fields A, B, C and D; for H, Final and H-Final this row stays empty. |
+| BOSS | **Start** plays the stage from the beginning. **Boss** takes you straight to the boss. Available on Fields A, B, C and D, but not on H, Final or H-Final. |
 | POWER UP | Start powered up or not. |
 | ITEM | The item counter you start with. |
 | TOTAL ITEM | The total item count you start with. |
@@ -42,6 +44,10 @@ Choose **TRAINING MENU** in the Arcade menu. It works like the training mode in 
 The stage starts straight away with its own music, without the chapter title card (some stages still open with their short talk scene). When you clear it, you go back to the training menu. Pause the game for **RESUME**, **RESTART** or **PREVIOUS MENU**.
 
 Options that Arcade has no use for (the extra characters and stages, and the laser gauge) aren't in the list.
+
+### Boss practice (Deathsmiles IIX and Arrange mode)
+
+The training menus of these two modes have a new **BOSS** row as well. Leave it on **Start** to play the stage from the beginning, or set it to **Boss** to go straight to the boss. It works on Fields A to F, but not on Final or Final EX.
 
 ### Replays (Arcade)
 
@@ -57,7 +63,11 @@ You need the game's **arrange music DLC** installed, just like in Deathsmiles II
 
 ### Auto-fire fix
 
-In the original game, RB/LB auto-fire sometimes stops in Arcade mode, mostly in bosses with heavy slowdown. Holding the button then fires the focus shot, and you have to tap RT/LT instead. The patch fixes this.
+In the original game, RB/LB auto-fire sometimes stops, mostly in bosses with heavy slowdown. Holding the button then fires the focus shot, and you have to tap RT/LT instead. The patch fixes this in Arcade, Deathsmiles IIX and Arrange mode.
+
+### Stage Clear screen fix
+
+In the original game, the Stage Clear screen sometimes starts before its pictures have loaded, so the letters fly in over a black screen and the picture pops in late. Now the game waits until everything is loaded. After a slow load, the screen stays black a little longer and then the whole animation plays. This works in Arcade, Deathsmiles IIX and Arrange mode.
 
 ### Full-screen mode for 4:3 TVs
 
@@ -92,13 +102,13 @@ Tested at 480p over HDMI and at 480i over SCART.
 ## How to install
 
 1. **First time only:** open Command Prompt, type `pip install pycryptodome` and press Enter.
-2. Download `ds2_qol-2.2.zip` from the [Releases](../../releases) page and unzip it.
+2. Download `ds2_qol-2.3.zip` from the [Releases](../../releases) page and unzip it.
 3. Copy the whole game folder (about 1.2 GB) from your console to your PC, and put the title update file inside it.
 4. Drag the game folder onto **`ds2_qol.bat`**. Wait until it says `Patched ... file(s)`.
 5. Copy `default.xex` and the `module` folder back to your console, replacing the old ones. Also copy the 4 new files `DSD501.bin`, `DSD512.bin`, `DSD513.bin` and `DSD514.bin` from the `res` folder into `res` on your console.
 6. In Aurora or FSD, **turn off the title update** for Deathsmiles IIX. The patched game already includes it.
 
-**Already using version 1.0, 2.0 or 2.1?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those. Coming from 2.1, you only need to copy `default.xex` and the `module` folder; the 4 `DSD` files haven't changed.
+**Already using an older version of this patch?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those. Coming from 2.1 or 2.2, you only need to copy `default.xex` and the `module` folder; the 4 `DSD` files haven't changed.
 
 ## If something goes wrong
 
