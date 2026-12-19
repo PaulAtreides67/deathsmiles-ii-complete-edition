@@ -2,7 +2,7 @@
 
 Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode, no replays, no arrange music, no Wide Mode for 4:3 screens, and auto-fire that sometimes gives up in the middle of a boss. This patch fixes all of that.
 
-- **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practice it.
+- **Training mode for Arcade.** Pick any stage, your character, power-up, items, lives and bombs, and practice it. You can also **start right at the boss**.
 - **Replays for Arcade.** Save a replay after your run and watch it later from the Arcade menu.
 - **Arrange music for Arcade.** Play Arcade mode with the arranged soundtrack (needs the game's arrange music DLC).
 - **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown.
@@ -10,14 +10,16 @@ Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode
 
 Everything was tested on a real Xbox 360.
 
-## Screenshots
+## See it in action
 
 | | |
 |---|---|
-| <img src="screens/arcade_menu.png" width="400"><br>The Arcade menu now has **TRAINING MENU** and **REPLAY**. | <img src="screens/training_menu.png" width="400"><br>The Arcade training menu. |
-| <img src="screens/training_pause.png" width="400"><br>Training run: pause to restart or go back to the training menu. | <img src="screens/replay_save.png" width="400"><br>After a run, save your replay to one of 9 slots. |
-| <img src="screens/replay_list.png" width="400"><br>**REPLAY** lists your saved Arcade replays. Press A to watch one. | <img src="screens/replay_play.png" width="400"><br>A saved run playing back. |
-| <img src="screens/arrange_music.png" width="400"><br>**ARRANGE MUSIC** in the Arcade game settings. | |
+| <img src="screens/boss_start.gif" width="400"><br>**New in 2.2:** set **BOSS** to **Boss** and go straight to the boss. | <img src="screens/boss_fields.gif" width="400"><br>It works on Fields A, B, C and D. |
+| <img src="screens/training_menu.gif" width="400"><br>Clear it and you're back in the training menu, ready to pick the next one. | <img src="screens/training_restart.gif" width="400"><br>Pause to restart. If you started at the boss, you go back to the boss. |
+| <img src="screens/replay_save.gif" width="400"><br>After a run, save your replay to one of 9 slots. | <img src="screens/replay_play.gif" width="400"><br>Pick a replay from the Arcade menu and watch it. |
+| <img src="screens/arrange_music.gif" width="400"><br>Turning on **ARRANGE MUSIC** in the Arcade game settings. | <img src="screens/arcade_menu.png" width="400"><br>The Arcade menu now has **TRAINING MENU** and **REPLAY**. |
+
+Recorded on a real Xbox 360. Loading times are cut short.
 
 ## What's new
 
@@ -30,6 +32,7 @@ Choose **TRAINING MENU** in the Arcade menu. It works like the training mode in 
 | PLAYER TYPE | The character you play. Character select is skipped. |
 | FIELD | The stage: A, B, C, D, H, Final, or **H-Final** (H and then Final in one go, as in a normal game). |
 | STAGE | For B, C and D: play it as the 2nd, 3rd or 4th stage. Stages get harder the later you play them. |
+| BOSS | **Start** plays the stage from the beginning. **Boss** takes you straight to the boss. Available on Fields A, B, C and D; for H, Final and H-Final this row stays empty. |
 | POWER UP | Start powered up or not. |
 | ITEM | The item counter you start with. |
 | TOTAL ITEM | The total item count you start with. |
@@ -90,13 +93,13 @@ Tested at 480p over HDMI and at 480i over SCART.
 ## How to install
 
 1. **First time only:** open Command Prompt, type `pip install pycryptodome` and press Enter.
-2. Download `ds2_qol-2.1.zip` from the [Releases](../../releases) page and unzip it.
+2. Download `ds2_qol-2.2.zip` from the [Releases](../../releases) page and unzip it.
 3. Copy the whole game folder (about 1.2 GB) from your console to your PC, and put the title update file inside it.
 4. Drag the game folder onto **`ds2_qol.bat`**. Wait until it says `Patched ... file(s)`.
 5. Copy `default.xex` and the `module` folder back to your console, replacing the old ones. Also copy the 4 new files `DSD501.bin`, `DSD512.bin`, `DSD513.bin` and `DSD514.bin` from the `res` folder into `res` on your console.
 6. In Aurora or FSD, **turn off the title update** for Deathsmiles IIX. The patched game already includes it.
 
-**Already using version 1.0 or 2.0?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those.
+**Already using version 1.0, 2.0 or 2.1?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those. Coming from 2.1, you only need to copy `default.xex` and the `module` folder; the 4 `DSD` files haven't changed.
 
 ## If something goes wrong
 

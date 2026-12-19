@@ -6,7 +6,7 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. Only `default.xex` and `module/xbox360000.dll` (the Arcade engine) get code changes; the other three modules are the title-updated originals.
 
-The patcher output is byte-identical to the build tested on hardware (2.1 = training test 27).
+The patcher output is byte-identical to the build tested on hardware (2.2 = training test 29).
 
 ### Full-screen mode (`default.xex`)
 
@@ -14,9 +14,13 @@ The game's statically linked D3D scaler-parameter function (title update address
 
 ### Arcade training (`default.xex` + `xbox360000.dll`)
 
-- The training scene in `default.xex` is shared by all modes (mode 0/1/2, Arcade = 2). Its init (`0x82135AE0`) and item text/edit code get hooks so Arcade has its own 10-row option list (PLAYER TYPE, FIELD, STAGE, POWER UP, ITEM, TOTAL ITEM, LIFE STOCK, BOMB STOCK, GAME START, EXIT) and field list (A, B, C, D, H, Final, H-Final). Cave: `0x82598000`.
+- The training scene in `default.xex` is shared by all modes (mode 0/1/2, Arcade = 2). Its init (`0x82135AE0`) and item text/edit code get hooks so Arcade has its own 11-row option list (PLAYER TYPE, FIELD, STAGE, BOSS, POWER UP, ITEM, TOTAL ITEM, LIFE STOCK, BOMB STOCK, GAME START, EXIT) and field list (A, B, C, D, H, Final, H-Final). Cave: `0x82598000`.
 - The Arcade menu's SCORE ATTACK row is replaced by TRAINING MENU (opens the training scene) and a REPLAY row is added (6 rows).
 - In `xbox360000.dll` (cave at `0x881EC000`), play type 5 (training) applies the settings: every stage-order entry is set to the chosen field, each field starts in its normal chapter slot (stage-order vtable slot `0x28` + the stage load hook; H/Final preload the `music2` bank), the stage start (`0x8803E610`) sets item counters, power-up, lives and bombs instead of halving the total, and hides NOW LOADING. Character select is skipped (the select UI's curtain calls are replayed), the run starts without the chapter card (complete mode 2), and a clear ends the run the way X mode's training does.
+
+### Boss start
+
+With BOSS set to Boss, the stage start (hook at `0x880C3868`) runs only the stage's camera path and the enemy check, with no game steps or drawing, until the camera reaches the boss (path distance A 6815, B 10560, C 2787, D 4440). Enemies passed on the way are not created (hook on the create call `0x880369C0`); the boss is kept and created on arrival. Field D's boss is created by the camera path itself. If the boss isn't reached within 15 seconds or 20000 steps, the stage simply goes on from where it got to. H and Final are not supported.
 
 ### Arcade replays
 
@@ -36,7 +40,7 @@ The RB/LB auto-fire pattern (RB 3 on/1 off, LB 1 on/3 off) is driven by a per-fr
 
 `python ds2_qol.py "path\to\game folder" ["path\to\TU file"]`. Without the second argument, the patcher looks for the TU file in the game folder and next to the patcher.
 
-The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0 or 2.0 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
+The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0, 2.0 or 2.1 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
 
 ## Files
 
