@@ -2,7 +2,7 @@
 """
 Deathsmiles IIX (Xbox 360) quality-of-life patcher (Arcade training + replays,
 boss start in training, arrange music, auto-fire fix, 4:3 full-screen mode).
-Also upgrades a folder patched by 1.0, 2.0, 2.1 or 2.2.
+Also upgrades a folder patched by 1.0, 2.0, 2.1, 2.2 or 2.3.
 
 Usage:
   python ds2_qol.py <game folder> [<TU file>]
@@ -388,7 +388,7 @@ def main(argv):
         print("     In the training menu of every mode, set BOSS to Boss to start at the boss")
         print("     (Arcade: Fields A to D, Deathsmiles IIX and Arrange mode: Fields A to F).")
         print("  4. Arrange music: Arcade menu -> OPTION -> GAME SETTING -> ARRANGE MUSIC (needs the DLC).")
-        print("  5. For a 4:3 TV: hold BACK on any controller while the game boots (until the title screen).")
+        print("  5. For a 4:3 TV: Arcade menu -> OPTION -> GAME SETTING -> FULL SCREEN.")
         return 0
 
     except KeyboardInterrupt:

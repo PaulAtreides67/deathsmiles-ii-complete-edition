@@ -6,11 +6,15 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes; `module/xbox360200.dll` is the title-updated original.
 
-The patcher output is byte-identical to the build tested on hardware (2.3 = training test 31).
+The patcher output is byte-identical to the build tested on hardware (2.4 = training test 33).
 
 ### Full-screen mode (`default.xex`)
 
-The game's statically linked D3D scaler-parameter function (title update address `0x82191E40`, 2 callers) is wrapped by a small PowerPC cave at `0x825386C0`. When BACK was held at boot, the cave crops the scaler's source rectangle by 1/8 on every side. The cave checks pads 1-4 through the game's `XInputGetState`. The game itself draws nothing different.
+- The game's statically linked D3D scaler-parameter function (title update address `0x82191E40`, 2 callers) is wrapped by a small PowerPC cave at `0x825386C0`. When the zoom flag (`0x82B71700`) is 2, the cave crops the scaler's source rectangle by 1/8 on every side. The game itself draws nothing different.
+- Arcade's GAME SETTING page gets a 13th row, FULL SCREEN, with a Japanese help line. The value is a padding byte of the Arcade settings record (`0x82B45910` + `0x5A`), which the game already saves, checksums and loads at boot. It is 0 (off) in existing saves.
+- Once per frame, just before the screen swap (`0x82163468`), a routine in the cave at `0x8259A300` sets the flag. The zoom is on only if the option is on, the display is 4:3 (renderer `+0x89F4` = 0, the game's own test for the black bars) and the book select has the Arcade page open (`0x8260449C`: state `+8` = 7, page `+0x28` = `0x82609818`). When the flag changes, the scaler parameters are set again with the D3D function at `0x82192118`.
+- The "settings changed?" test before the save on leaving OPTION (`0x821339B8`) now also looks at FULL SCREEN and ARRANGE MUSIC.
+- Holding BACK at boot, the switch used up to 2.3, is gone.
 
 ### Arcade training (`default.xex` + `xbox360000.dll`)
 
@@ -48,7 +52,7 @@ The stage-end task loads the card's scene ("complete": 7 in X and Arrange, 6 in 
 
 `python ds2_qol.py "path\to\game folder" ["path\to\TU file"]`. Without the second argument, the patcher looks for the TU file in the game folder and next to the patcher.
 
-The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0, 2.0, 2.1 or 2.2 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
+The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0, 2.0, 2.1, 2.2 or 2.3 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
 
 ## Files
 

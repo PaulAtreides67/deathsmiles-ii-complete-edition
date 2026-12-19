@@ -8,7 +8,7 @@ Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode
 - **Arrange music for Arcade.** Play Arcade mode with the arranged soundtrack (needs the game's arrange music DLC).
 - **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown, in any of the three modes.
 - **Stage Clear screen fix.** The pictures on the Stage Clear screen no longer show up late, in any of the three modes.
-- **Full-screen mode for 4:3 TVs.** Hold BACK while the game starts and the picture fills a 4:3 screen or CRT.
+- **Full-screen Arcade for 4:3 TVs.** Turn on FULL SCREEN in the Arcade options and the picture fills a 4:3 screen or CRT.
 
 Everything was tested on a real Xbox 360.
 
@@ -18,9 +18,9 @@ Everything was tested on a real Xbox 360.
 |---|---|
 | **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. | **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run from the Arcade menu and watch it. |
 | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. | **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. |
-| **Full-screen Arcade on 4:3 TVs (480i/480p)**<br><img src="screens/full_screen.gif" width="400"><br>Hold BACK while the game starts and the black bars are gone. | **Boss practice in every mode**<br><img src="screens/boss_practice.gif" width="400"><br>Straight from the training menu to the boss, here in Deathsmiles IIX mode. |
+| **Full-screen Arcade on 4:3 TVs (480i/480p)**<br><img src="screens/full_screen.gif" width="400"><br>Turn on FULL SCREEN in the options and the black bars are gone. The other modes keep their normal picture. | **Boss practice in every mode**<br><img src="screens/boss_practice.gif" width="400"><br>Straight from the training menu to the boss, here in Deathsmiles IIX mode. |
 
-Recorded on a real Xbox 360, with loading times cut. The 4:3 clip is made from HD footage to show the difference; photos of the real thing are [further down](#full-screen-mode-for-43-tvs).
+Recorded on a real Xbox 360, with loading times cut. The 4:3 clip was recorded at 480p; there are more pictures [further down](#full-screen-mode-for-43-tvs-arcade).
 
 ## What's new
 
@@ -57,7 +57,7 @@ The online **SCORE ATTACK** entry, which needed Xbox Live, is no longer in the A
 
 ### Arrange music (Arcade)
 
-In the Arcade menu, go to **OPTION**, then **GAME SETTING**, and turn **ARRANGE MUSIC** on. Arcade mode then plays the arranged soundtrack from Deathsmiles IIX mode, from the character select onwards. Turn it off to get the normal Arcade music back. Use **FILE SAVE** in the OPTION menu to keep your choice for next time.
+In the Arcade menu, go to **OPTION**, then **GAME SETTING**, and turn **ARRANGE MUSIC** on. Arcade mode then plays the arranged soundtrack from Deathsmiles IIX mode, from the character select onwards. Turn it off to get the normal Arcade music back. Your choice is saved when you leave the OPTION menu.
 
 You need the game's **arrange music DLC** installed, just like in Deathsmiles IIX mode. Without it, the setting stays off.
 
@@ -69,27 +69,28 @@ In the original game, RB/LB auto-fire sometimes stops, mostly in bosses with hea
 
 In the original game, the Stage Clear screen sometimes starts before its pictures have loaded, so the letters fly in over a black screen and the picture pops in late. Now the game waits until everything is loaded. After a slow load, the screen stays black a little longer and then the whole animation plays. This works in Arcade, Deathsmiles IIX and Arrange mode.
 
-### Full-screen mode for 4:3 TVs
+### Full-screen mode for 4:3 TVs (Arcade)
 
-**You only need this if you play on a 4:3 screen, such as a CRT at 480i. On an HD TV, leave it off.**
+**This is for 4:3 screens, such as a CRT at 480i. On a widescreen TV the option changes nothing.**
 
-Many of Cave's Xbox 360 games have a "Wide Mode" for 4:3 screens. Deathsmiles IIX doesn't, so on a 4:3 TV you get a small widescreen picture with black bars, and Arcade mode is tiny with bars all around.
+Many of Cave's Xbox 360 games have a "Wide Mode" for 4:3 screens. Deathsmiles IIX doesn't, so on a 4:3 TV Arcade mode is a tiny picture with black bars all around.
 
-- **Hold BACK while the game starts** (on any controller) and keep holding it until the title screen. The picture fills the screen, with no black bars. A thin strip is cut off the left and right edges.
-- **Start without holding BACK** and the game looks the way it always did. Your choice lasts until you turn the game off.
-- In Arcade mode you can fine-tune the picture with the game's own screen settings.
+- In the Arcade menu, go to **OPTION**, then **GAME SETTING**, and turn **FULL SCREEN** on. The picture fills the screen right away, with no black bars. In the menus, a thin strip is cut off the left and right edges.
+- Your choice is saved when you leave the OPTION menu, so you only have to set it once.
+- It only affects Arcade mode. The title screen, Deathsmiles IIX mode and Arrange mode always keep their normal picture, and full screen comes back by itself the next time you open Arcade.
+- You can still fine-tune the picture with the game's own SCREEN ADJUST and SCREEN SIZE settings.
 
-Known issue: while the zoom is on, the Xbox Guide is enlarged too. It still looks fine.
+**Coming from version 2.3 or older?** Holding BACK while the game starts no longer does anything. Use the new option instead.
 
-Taken on a real Xbox 360 at 480p 4:3. Normal picture on the left, BACK held at startup on the right:
+Known issue: while full screen is on, the Xbox Guide is enlarged too. It still looks fine.
 
-| | Normal | Full screen |
-|---|---|---|
-| Title screen | <img src="screens/title_off.png" width="400"> | <img src="screens/title_on.png" width="400"> |
-| Deathsmiles IIX / Arrange mode | <img src="screens/iix_off.png" width="400"> | <img src="screens/iix_on.png" width="400"> |
-| Arcade mode | <img src="screens/arcade_off_full.png" width="400"> | <img src="screens/arcade_on.png" width="400"> |
+Arcade mode on a real Xbox 360 at 480p 4:3:
 
-Tested at 480p over HDMI and at 480i over SCART.
+| Normal | Full screen |
+|---|---|
+| <img src="screens/arcade_off_full.png" width="400"> | <img src="screens/arcade_on.png" width="400"> |
+
+The new option was tested at 480p 4:3. The full-screen picture itself is the same as in earlier versions, which were also tested at 480i over SCART.
 
 ## What you need
 
@@ -102,13 +103,13 @@ Tested at 480p over HDMI and at 480i over SCART.
 ## How to install
 
 1. **First time only:** open Command Prompt, type `pip install pycryptodome` and press Enter.
-2. Download `ds2_qol-2.3.zip` from the [Releases](../../releases) page and unzip it.
+2. Download `ds2_qol-2.4.zip` from the [Releases](../../releases) page and unzip it.
 3. Copy the whole game folder (about 1.2 GB) from your console to your PC, and put the title update file inside it.
 4. Drag the game folder onto **`ds2_qol.bat`**. Wait until it says `Patched ... file(s)`.
 5. Copy `default.xex` and the `module` folder back to your console, replacing the old ones. Also copy the 4 new files `DSD501.bin`, `DSD512.bin`, `DSD513.bin` and `DSD514.bin` from the `res` folder into `res` on your console.
 6. In Aurora or FSD, **turn off the title update** for Deathsmiles IIX. The patched game already includes it.
 
-**Already using an older version of this patch?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those. Coming from 2.1 or 2.2, you only need to copy `default.xex` and the `module` folder; the 4 `DSD` files haven't changed.
+**Already using an older version of this patch?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so keep those. Coming from 2.3, you only need to copy `default.xex`. Coming from 2.1 or 2.2, copy `default.xex` and the `module` folder. The 4 `DSD` files haven't changed since 2.1.
 
 ## If something goes wrong
 
