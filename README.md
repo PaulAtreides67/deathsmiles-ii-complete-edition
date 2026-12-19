@@ -14,12 +14,11 @@ Everything was tested on a real Xbox 360.
 
 | | |
 |---|---|
-| <img src="screens/boss_start.gif" width="400"><br>**New in 2.2:** set **BOSS** to **Boss** and go straight to the boss. | <img src="screens/boss_fields.gif" width="400"><br>It works on Fields A, B, C and D. |
-| <img src="screens/training_menu.gif" width="400"><br>Clear it and you're back in the training menu, ready to pick the next one. | <img src="screens/training_restart.gif" width="400"><br>Pause to restart. If you started at the boss, you go back to the boss. |
-| <img src="screens/replay_save.gif" width="400"><br>After a run, save your replay to one of 9 slots. | <img src="screens/replay_play.gif" width="400"><br>Pick a replay from the Arcade menu and watch it. |
-| <img src="screens/arrange_music.gif" width="400"><br>Turning on **ARRANGE MUSIC** in the Arcade game settings. | <img src="screens/arcade_menu.png" width="400"><br>The Arcade menu now has **TRAINING MENU** and **REPLAY**. |
+| **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. You can even start at the boss. | **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run from the Arcade menu and watch it. |
+| **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. | **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. |
+| **Full-screen Arcade on 4:3 TVs (480i/480p)**<br><img src="screens/full_screen.gif" width="400"><br>Hold BACK while the game starts and the black bars are gone. | |
 
-Recorded on a real Xbox 360. Loading times are cut short.
+Recorded on a real Xbox 360, with loading times cut. The 4:3 clip is made from HD footage to show the difference; photos of the real thing are [further down](#full-screen-mode-for-43-tvs).
 
 ## What's new
 
