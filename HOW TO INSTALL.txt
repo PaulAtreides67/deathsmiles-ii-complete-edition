@@ -1,0 +1,19 @@
+Deathsmiles II Complete Edition 3.0
+===================================
+
+You need an RGH/JTAG Xbox 360, your own copy of Deathsmiles IIX and its title update file:
+  TU_11LK1UP_0000004000000.0000000000081
+  (on the console in Content\0000000000000000\435A07D9\000B0000\)
+
+1. Copy the game folder from your console to your PC and put the title update file inside it.
+2. Drag the game folder onto "Deathsmiles II Patcher.exe" and wait for "Done!".
+3. Copy everything inside the new "COPY TO XBOX" folder over the game on your console,
+   replacing the old files.
+4. In Aurora or FSD, turn off the title update for Deathsmiles IIX.
+
+Your game folder on the PC is never changed. Keep it as your backup.
+
+If Windows says it protected your PC: click "More info", then "Run anyway".
+
+Help, pictures and the full list of features:
+https://github.com/PaulAtreides67/deathsmiles-iix-360-qol-patch

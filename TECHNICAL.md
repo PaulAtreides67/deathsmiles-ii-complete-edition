@@ -4,9 +4,9 @@ For players, everything you need is in the [README](README.md).
 
 ## What is patched
 
-Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes; `module/xbox360200.dll` is the title-updated original.
+Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes, and `module/xbox360200.dll` (Tsukaima Race) has its editor unlocked.
 
-The patcher output is byte-identical to the build tested on hardware (2.4 = training test 33).
+The patcher output is byte-identical to the build tested on hardware (3.0 = test 61).
 
 ### Full-screen mode (`default.xex`)
 
@@ -22,6 +22,24 @@ The patcher output is byte-identical to the build tested on hardware (2.4 = trai
 - The Arcade menu's SCORE ATTACK row is replaced by TRAINING MENU (opens the training scene) and a REPLAY row is added (6 rows).
 - In `xbox360000.dll` (cave at `0x881EC000`), play type 5 (training) applies the settings: every stage-order entry is set to the chosen field, each field starts in its normal chapter slot (stage-order vtable slot `0x28` + the stage load hook; H/Final preload the `music2` bank), the stage start (`0x8803E610`) sets item counters, power-up, lives and bombs instead of halving the total, and hides NOW LOADING. Character select is skipped (the select UI's curtain calls are replayed), the run starts without the chapter card (complete mode 2), and a clear ends the run the way X mode's training does.
 
+### Follett and Rosa in Arcade (`xbox360000.dll`)
+
+- The Arcade module gets 8 extra 64 KB pages (`0x88D70000`-`0x88DEFFFF`) with the two girls' shot, familiar and character code and data. They are taken from the player's own `xbox360100.dll` (X mode) and relocated; item kinds, ring rules, draw-item offsets and lock-on behaviour are changed to Arcade's.
+- Tables per character become 6 entries long (select, voices, portraits, map figures, score card, ranking, endings). Talks and endings are X mode's scripts converted to Arcade's commands.
+- New resource packages: `DSD521` (scene 3, normal music), `DSD501` (scene 3, arrange music), `DSD522` (character select), `DSD523` (sound bank with the name entry song).
+
+### Name entry
+
+The stock entry scene is still in the module, but the console version jumps over it (card scene state 2 -> 3). It is entered again, and the board, the turning cards and the letter animation are drawn as sprites, because the original's shader file is not on the disc.
+
+### Gallery (`default.xex`)
+
+A row in the EXTRA menu with its own small scene. `res/gallery.bin` holds 51 DXT5 pictures (byte pairs swapped, each at a multiple of 4096), read one at a time in strips into one 2624 x 1456 texture. `res/galpic.bin` is the scene's package.
+
+### Level editor (`xbox360200.dll`)
+
+The title menu's switch always had a case for the editor, but the cursor couldn't reach it. Maps are byte-swapped on load and save, and TEST PLAY uses the map in memory. Files: `mini01_res\res\minigame\mini_mapdata_<n>.dat`; the folder has to exist, so the patcher creates it.
+
 ### Boss start (Arcade)
 
 With BOSS set to Boss, the stage start (hook at `0x880C3868`) runs only the stage's camera path and the enemy check, with no game steps or drawing, until the camera reaches the boss (path distance A 6815, B 10560, C 2787, D 4440). Enemies passed on the way are not created (hook on the create call `0x880369C0`); the boss is kept and created on arrival. Field D's boss is created by the camera path itself. If the boss isn't reached within 15 seconds or 20000 steps, the stage simply goes on from where it got to. H and Final are not supported.
@@ -34,11 +52,13 @@ The same method in `xbox360100.dll` / `xbox360300.dll` (scan calls at `0x88133DA
 
 Arcade already had a replay object (`pm+0x240C`, buffer `ctx+0x8128`) and shares the save/list UI with X mode (`DSAC` files), but it passed replay length 0 to ctx vfn `0x28` (`li r6,0` at `0x881B5AE4`), never entered the save hand-off state, and never opened replay blocks. The patch passes the length, routes the end of a normal run (state 8) through the hand-off state, restores X mode's two block calls (game task init and between stages, vfn 8), points the REPLAY row at the replay list (ranking scene subtype 3) and plays the chosen file with play type 2.
 
+The replay list is the online menu's scene, which asks for a signed-in profile and the "user content" privilege; both checks are answered with yes for Arcade's list.
+
 ### Arrange music
 
 - `default.xex`: the Arcade game settings get an ARRANGE MUSIC row. It uses the same settings byte as X mode (`+0x50`, copied to `ctx+0x508290` at run setup) and the same DLC flag (`ctx+0x508240`).
 - `xbox360000.dll`: with the setting on and the DLC present, the scene loader (`0x881D52FC`) opens `DSD501/512/513/514.bin` instead of `DSD301/312/313/314.bin`. The character select song is an extra pair of sound bank resources (ids `0x413`/`0x414`) loaded with scene 2, and its start moves behind that load.
-- The 4 new packages are built on the PC by `dsdpkg.py` from the player's own files: the Arcade package with its music banks replaced by those of the matching arrange package (`DSD052/053/054/058`); `DSD513` also gets the two select banks from `DSD056`. Sources and results are checked by SHA-1. No original `res` file is changed.
+- The packages are the Arcade ones with their music banks replaced by those of the matching arrange package (`DSD052/053/054/058`); `DSD513` also gets the two select banks from `DSD056`.
 
 ### Auto-fire
 
@@ -46,22 +66,31 @@ The RB/LB auto-fire pattern (RB 3 on/1 off, LB 1 on/3 off) is driven by a per-fr
 
 ### Stage Clear card
 
-The stage-end task loads the card's scene ("complete": 7 in X and Arrange, 6 in Arcade) and starts the card about 2 seconds later without checking that the load is over. The card update call in each module now goes through a wait in `default.xex` (`0x8259A280`): as long as the card hasn't started and the scene is still loading, it reports "running". After 900 frames it stops waiting and the card starts anyway.
+The stage-end task loads the card's scene ("complete": 7 in X and Arrange, 6 in Arcade) and starts the card about 2 seconds later without checking that the load is over. The card update call in each module now goes through a wait in `default.xex` (`0x8259A280`): it stays inside (sleep, loader pump, ask again) until the scene is loaded, so the wait takes no game step and replays stay in step. Versions 2.3 and 2.4 used up game steps here, which shifted the input of replays.
 
-## Command line
+## How the files are built
 
-`python ds2_qol.py "path\to\game folder" ["path\to\TU file"]`. Without the second argument, the patcher looks for the TU file in the game folder and next to the patcher.
+- `ds2_patch.json`: for each program file the changed bytes against the title-updated image. For `xbox360000.dll` also the pieces copied from the player's `xbox360100.dll` ("copies") and the header changes for the extra pages.
+- `ds2_data.bin` (a zip with `files.json` and `new.bin`): each `res` file as a list of pieces. `f` = part of a game file, `p` = part of an unpacked picture inside a game file, `n` = new data. It is 25 MB, so it is not in the repository: take it from the source zip on the Releases page.
+- Every source file and every result is checked by SHA-1. Nothing is left in the output folder if a check fails.
 
-The patcher checks the TU file and all 5 game files (`default.xex` + 4 module DLLs) and the 9 `res` source files by hash before writing anything, keeps a `*.bak` of every original (never overwriting an existing backup), and writes the patched `.xex` files unencrypted and uncompressed (larger files, normal for RGH/JTAG). A file patched by 1.0, 2.0, 2.1, 2.2 or 2.3 (listed by hash in `old_out_sha1`) is rebuilt from its `.bak`.
+## Running from source
+
+`pip install pycryptodome`, then `python ds2_complete.py "path\to\game folder" ["path\to\TU file"]`. The game folder is only read; the result goes into `COPY TO XBOX` next to the script. For program files patched by 1.0 to 2.4 (listed by hash in `old_out_sha1`), the originals are read from the `.bak` files.
+
+The `.exe` is made with PyInstaller:
+
+`pyinstaller --onefile --console --name "Deathsmiles II Patcher" --add-data "ds2_patch.json;." --add-data "ds2_data.bin;." ds2_complete.py`
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `ds2_qol.py` | the patcher |
-| `ds2_qol.bat` | drag-and-drop launcher for Windows |
-| `ds2_qol.json` | patch data: TU hash, per-file hashes, and image patch runs |
-| `dsdpkg.py` | reads and builds the game's `res/DSDnnn.bin` packages |
+| `ds2_complete.py` | the patcher |
+| `ds2_patch.json` | patch data of the program files |
+| `ds2_data.bin` | patch data of the `res` files (Releases page only) |
+| `respatch.py` | puts the files together |
+| `dsdpkg.py` | reads and unpacks the game's `res/DSDnnn.bin` packages |
 | `stfs.py`, `lzx.py`, `xexcommon.py`, `xexpatch.py`, `xexbuild.py`, `xexverify.py` | STFS, LZX, and XEX2 format support |
 
 ## Credits

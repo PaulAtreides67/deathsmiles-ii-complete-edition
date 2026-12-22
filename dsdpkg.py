@@ -1,4 +1,4 @@
-"""Deathsmiles IIX resource packages (res/DSDnnn.bin): read one, and build the Arcade packages with arrange music.
+"""Deathsmiles IIX resource packages (res/DSDnnn.bin): list the files inside and unpack them.
 
 Layout (big-endian): 0x10 header {c0090117, file size, data start, entry count}, then 0x114-byte entries from 0x10:
 +0x14 index / packed flag, +0x18 size, +0x1c packed size (0 = stored raw), +0x20 offset, +0x24 file name.
@@ -36,35 +36,24 @@ def name_of(entry):
     return path.replace("\\", "/").split("/")[-1].lower()
 
 
-def write_pkg(head, gap, entries):
-    start = 0x24 + ENT * len(entries)
-    pos = start
-    for k, e in enumerate(entries):
-        e[0][0x14] = k
-        struct.pack_into(">I", e[0], 0x20, pos)
-        pos += len(e[1])
-    out = [head[:4], struct.pack(">3I", pos, start, len(entries))]
-    out += [bytes(e[0]) for e in entries]
-    out.append(gap)
-    out += [e[1] for e in entries]
-    return b"".join(out)
-
-
-def build_pkg(base, donor, swap, extra=None):
-    """Package base with the files named in swap {base name: donor name} taken from package donor
-    (the entries keep their own names), then all files of package extra added at the end."""
-    head, gap, entries = read_pkg(base)
-    new = {name_of(e): e for e in read_pkg(donor)[2]}
-    done = 0
-    for e in entries:
-        src = new.get(swap.get(name_of(e)))
-        if src is not None:
-            e[1] = src[1]
-            e[0][0x16] = src[0][0x16]               # packed flag
-            e[0][0x18:0x20] = src[0][0x18:0x20]     # size, packed size
-            done += 1
-    if done != len(swap):
-        raise ValueError("music files not found in the package")
-    if extra is not None:
-        entries += read_pkg(extra)[2]
-    return write_pkg(head, gap, entries)
+def unpack(d):
+    """A packed file: {size, tokens, start of the data}, flag bits from 0x0c (0 = one byte, 1 = {offset : 11, length - 3 : 5})."""
+    total, tokens, p = struct.unpack_from(">3I", d)
+    out = bytearray()
+    for k in range(tokens):
+        if not d[12 + (k >> 3)] >> (7 - (k & 7)) & 1:
+            out.append(d[p])
+            p += 1
+            continue
+        v = d[p] << 8 | d[p + 1]
+        p += 2
+        off, n = v >> 5, (v & 31) + 3
+        if not 0 < off <= len(out):
+            raise ValueError("damaged packed file")
+        if off >= n:
+            out += out[-off:len(out) - off + n]
+        else:
+            out += (out[-off:] * (n // off + 1))[:n]
+    if len(out) != total or p != len(d):
+        raise ValueError("damaged packed file")
+    return bytes(out)

@@ -1,14 +1,20 @@
-# Deathsmiles IIX (Xbox 360) – Quality of Life patch
+<p align="center"><img src="screens/logo.png" width="560" alt="Deathsmiles II Complete Edition"></p>
 
-Deathsmiles IIX's Arcade mode always felt like an afterthought: no training mode, no replays, no arrange music, no Wide Mode for 4:3 screens, and auto-fire that sometimes gives up in the middle of a boss. This patch fixes all of that.
+# Deathsmiles II Complete Edition (Xbox 360)
 
-- **Training mode for Arcade.** Pick a stage, character, power-up, items, lives and bombs, then start practicing.
-- **Boss practice in every mode.** The training menus of Arcade, Deathsmiles IIX and Arrange mode can now **start you right at the boss**.
-- **Replays for Arcade.** Save a replay after your run and watch it later from the Arcade menu.
-- **Arrange music for Arcade.** Play Arcade mode with the arranged soundtrack (needs the game's arrange music DLC).
-- **Auto-fire fix.** RB/LB auto-fire no longer stops working during slowdown, in any of the three modes.
-- **Stage Clear screen fix.** The pictures on the Stage Clear screen no longer show up late, in any of the three modes.
-- **Full-screen Arcade for 4:3 TVs.** Turn on FULL SCREEN in the Arcade options and the picture fills a 4:3 screen or CRT.
+A fan patch that turns **Deathsmiles IIX** into the version it always should have been: all six girls in Arcade mode, a real training mode, working replays, a big art gallery and a long list of fixes.
+
+**[Download the patcher](../../releases/latest)** · [How to install](#how-to-install) · [Something went wrong?](#if-something-goes-wrong)
+
+- **Follett and Rosa in Arcade mode**, with their own dialogue and endings.
+- **Training mode for Arcade**, and **boss practice in every mode**.
+- **Arcade replays** that you can save and watch, no Xbox Live needed.
+- **The arcade's name entry screen** is back, with its music and animations.
+- **Gallery** with 51 pictures, including 40 from the official art book.
+- **Level editor for Tsukaima Race**, hidden on the disc by Cave and now unlocked.
+- **Arrange music for Arcade** (needs the game's arrange music DLC).
+- **Fixes** for auto-fire, replays and the Stage Clear screen.
+- **Full-screen Arcade for 4:3 TVs.**
 
 Everything was tested on a real Xbox 360.
 
@@ -16,21 +22,76 @@ Everything was tested on a real Xbox 360.
 
 | | |
 |---|---|
-| **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. | **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run from the Arcade menu and watch it. |
-| **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. | **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. |
-| **Full-screen Arcade on 4:3 TVs (480i/480p)**<br><img src="screens/full_screen.gif" width="400"><br>Turn on FULL SCREEN in the options and the black bars are gone. The other modes look the same as always. | **Boss practice in every mode**<br><img src="screens/boss_practice.gif" width="400"><br>Straight from the training menu to the boss, here in Deathsmiles IIX mode. |
+| **Follett and Rosa in Arcade**<br><img src="screens/follett_rosa.gif" width="400"><br>Pick them on the character select screen like everyone else. | **Arcade name entry**<br><img src="screens/initials.gif" width="400"><br>Enter your initials the way you do in the arcade. |
+| **Gallery**<br><img src="screens/gallery.gif" width="400"><br>Zoom in on all 51 pictures. | **Tsukaima Race level editor**<br><img src="screens/level_editor.gif" width="400"><br>Change a level, then play it right away. |
+| **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. | **Boss practice in every mode**<br><img src="screens/boss_practice.gif" width="400"><br>Straight from the training menu to the boss. |
+| **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run from the Arcade menu and watch it. | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. |
+| **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. | **Full-screen Arcade on 4:3 TVs**<br><img src="screens/full_screen.gif" width="400"><br>Turn on FULL SCREEN and the black bars are gone. |
 
-Recorded on a real Xbox 360, with loading times cut. The 4:3 clip was recorded at 480p. You'll find before and after photos [further down](#full-screen-mode-for-43-tvs-arcade).
+Recorded on a real Xbox 360, with loading times cut.
 
-## What's new
+## What you need
+
+- An **RGH/JTAG** Xbox 360.
+- **Your own copy of Deathsmiles IIX**, extracted to a folder with `default.xex`, `module` and `res` in it.
+- The game's **title update**, a small file called `TU_11LK1UP_0000004000000.0000000000081`. It's on your console in `Content\0000000000000000\435A07D9\000B0000\`.
+- A Windows PC. You don't need to install anything on it.
+
+## How to install
+
+1. **Download** the zip from the [Releases](../../releases/latest) page and unzip it.
+2. **Copy the game folder** from your console to your PC, and put the title update file inside it.
+3. **Drag the game folder onto `Deathsmiles II Patcher.exe`** and wait for "Done!". It only takes a moment.
+4. **Copy everything inside the new `COPY TO XBOX` folder** over the game on your console, replacing the old files.
+5. In Aurora or FSD, **turn off the title update** for Deathsmiles IIX. The patched game already includes it.
+
+That's it. The patcher never changes the game folder on your PC, so keep it as your backup.
+
+**Upgrading from 1.0 to 2.4?** Follow the same steps with the folder you patched last time. The patcher uses the `.bak` files in it, so don't delete them. If you no longer have those, use a fresh copy of the game. Your saves stay as they are.
+
+## If something goes wrong
+
+- **Windows says it protected your PC.** That happens with small programs that aren't signed. Click **More info**, then **Run anyway**. You can also run the patcher from its source code, see [TECHNICAL.md](TECHNICAL.md).
+- **"... is not the original file"**: the patcher needs untouched files from the game disc. Make a fresh copy of the game and try again.
+- **"The title update file is missing"**: put the `TU_11LK1UP...` file into the game folder, next to `default.xex`.
+- **The game doesn't start, or nothing has changed:** check that the title update is turned off, and that you copied the `module` and `res` folders as well as `default.xex`.
+- **To undo the patch:** copy your original game folder back to the console and turn the title update on again.
+
+## What's new in detail
+
+### Follett and Rosa (Arcade)
+
+The two girls who were missing from Arcade mode are now on the character select screen, in one-player and two-player games. They have their own dialogue, endings, score cards and ranking pages, and their shots follow Arcade's scoring rules.
+
+### Name entry (Arcade)
+
+The console version skips the arcade's name entry screen. It's back after your run, with the letter board, the timer, the music and the animations of the arcade game.
+
+### Gallery
+
+Open **EXTRA** and choose **GALLERY**. All 51 pictures are open from the start: 11 from the game and 40 from the official art book.
+
+| Button | What it does |
+|---|---|
+| A | Next picture |
+| Left / Right | Previous / next picture |
+| LB / RB (hold) | Zoom out / in |
+| D-pad or left stick | Move around while zoomed in |
+| X | Show the whole picture again |
+| Y | Show or hide the button help |
+| B | Back to the menu |
+
+### Tsukaima Race level editor
+
+In **TUKAIMA RACE**, choose **EDIT MODE**. Cave's own level editor was on the disc all along, but no menu led to it. You can change any level, save it and try it with TEST PLAY. The normal game, its scores and its replays always use the original levels.
 
 ### Training mode (Arcade)
 
-Choose **TRAINING MENU** in the Arcade menu. It works just like the one in Deathsmiles IIX mode, with options suited to Arcade:
+Choose **TRAINING MENU** in the Arcade menu.
 
 | Option | What it does |
 |---|---|
-| PLAYER TYPE | The character you play. Character select is skipped. |
+| PLAYER TYPE | The character you play, Follett and Rosa included. Character select is skipped. |
 | FIELD | The stage: A, B, C, D, H, Final, or **H-Final** (H and then Final in one go, as in a normal game). |
 | STAGE | For B, C and D: play it as the 2nd, 3rd or 4th stage. Stages get harder the later you play them. |
 | BOSS | **Start** plays the stage from the beginning. **Boss** takes you straight to the boss. Available on Fields A, B, C and D, but not on H, Final or H-Final. |
@@ -41,9 +102,7 @@ Choose **TRAINING MENU** in the Arcade menu. It works just like the one in Death
 | BOMB STOCK | Bombs. |
 | GAME START | Play on the 1P or 2P side. |
 
-The stage starts right away with its own music and no chapter title card, though some stages still open with a short conversation. When you clear it, you go back to the training menu. Pausing the game gives you **RESUME**, **RESTART** or **PREVIOUS MENU**.
-
-Options that don't apply to Arcade (the extra characters and stages, and the laser gauge) are left out.
+The stage starts right away. When you clear it, you go back to the training menu. Pausing the game gives you **RESUME**, **RESTART** or **PREVIOUS MENU**.
 
 ### Boss practice (Deathsmiles IIX and Arrange mode)
 
@@ -51,7 +110,9 @@ The training menus of these two modes have a new **BOSS** row as well. Leave it 
 
 ### Replays (Arcade)
 
-Play a normal Arcade game. When it ends, the game offers to save a replay, just like the other modes do. To watch it, choose **REPLAY** in the Arcade menu and press A on the replay.
+When an Arcade game ends, the game offers to save a replay, just like the other modes do. To watch it, choose **REPLAY** in the Arcade menu and press A on the replay. You no longer need to be signed in to Xbox Live for this.
+
+Replays no longer go out of step on the map after a Stage Clear screen, in any mode. Replays recorded with version 2.3 or 2.4 of this patch can still have that problem, because the mistake is in the recording.
 
 The online **SCORE ATTACK** entry, which needed Xbox Live, is no longer in the Arcade menu.
 
@@ -80,8 +141,6 @@ Many of Cave's Xbox 360 games have a "Wide Mode" for 4:3 screens. Deathsmiles II
 - It only affects Arcade mode. The title screen, Deathsmiles IIX mode and Arrange mode look the same as always, and full screen comes back on its own the next time you open Arcade.
 - You can still fine-tune the picture with the game's own SCREEN ADJUST and SCREEN SIZE settings.
 
-**Upgrading from 2.3 or older?** Holding BACK while the game starts no longer does anything. Use the new option instead.
-
 Known issue: the Xbox Guide is also enlarged while full screen is on, but it still looks fine.
 
 Arcade mode on a real Xbox 360 at 480p 4:3:
@@ -92,38 +151,14 @@ Arcade mode on a real Xbox 360 at 480p 4:3:
 
 The new option was tested at 480p with the console set to 4:3. Earlier versions used the same zoom and also worked at 480i over SCART.
 
-## What you need
-
-- An **RGH/JTAG** Xbox 360 that runs the game from extracted files: a `default.xex` file, a `module` folder and a `res` folder.
-- **Your own copy of the game.** This download contains no game files. The patcher changes the files you already have.
-- The game's title update file, `TU_11LK1UP_0000004000000.0000000000081`. You'll find it on your console in `Content\0000000000000000\435A07D9\000B0000\`.
-- For the arrange music only: the game's arrange music DLC, installed on your console.
-- A Windows PC with **Python 3** ([python.org](https://www.python.org/downloads/)). When you install it, tick **"Add python.exe to PATH"**.
-
-## How to install
-
-1. **First time only:** open Command Prompt, type `pip install pycryptodome` and press Enter.
-2. Download `ds2_qol-2.4.zip` from the [Releases](../../releases) page and unzip it.
-3. Copy the whole game folder (about 1.2 GB) from your console to your PC, and put the title update file inside it.
-4. Drag the game folder onto **`ds2_qol.bat`**. Wait until it says `Patched ... file(s)`.
-5. Copy `default.xex` and the `module` folder back to your console, replacing the old ones. Also copy the 4 new files `DSD501.bin`, `DSD512.bin`, `DSD513.bin` and `DSD514.bin` from the `res` folder into `res` on your console.
-6. In Aurora or FSD, **turn off the title update** for Deathsmiles IIX. The patched game already includes it.
-
-**Already using an older version of this patch?** Just run the new patcher on the same folder, then do step 5 again. It rebuilds the files from the originals it saved last time (the `.bak` files), so don't delete those. If you're coming from 2.3, you only need to copy `default.xex`. If you're coming from 2.1 or 2.2, copy `default.xex` and the `module` folder. The 4 `DSD` files haven't changed since 2.1.
-
-## If something goes wrong
-
-- If one of your files isn't the version the patcher expects, it changes **nothing** and tells you which file is wrong.
-- Running it a second time is safe. It just says "already patched".
-- **To undo it:** your original files are kept next to the new ones, ending in `.bak`. Rename them back, then turn the title update on again. You can also delete the 4 new files in `res` (`DSD501`, `DSD512`, `DSD513`, `DSD514`).
-
 ## Credits
 
-- Deathsmiles IIX © CAVE. This is an unofficial fan patch, not affiliated with CAVE or Microsoft.
+- Deathsmiles IIX, its artwork and its music © CAVE. This is an unofficial fan patch, not affiliated with CAVE or Microsoft.
+- Gallery scans from the official Deathsmiles IIX art book.
 - Thanks to the [Xenia](https://github.com/xenia-project/xenia) project, whose work on Xbox 360 file formats made the patcher possible.
 
 How the patch works, for developers: see [TECHNICAL.md](TECHNICAL.md).
 
 ## License
 
-The patcher is free to use and share under the MIT license (see `LICENSE`). No game files are included.
+The patcher's code is free to use and share under the MIT license (see `LICENSE`). The artwork belongs to CAVE. You need your own copy of the game: the patcher builds the new files from yours, and the download only adds what is new or edited, such as the gallery pictures.
