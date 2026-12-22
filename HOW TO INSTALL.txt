@@ -16,4 +16,4 @@ Your game folder on the PC is never changed. Keep it as your backup.
 If Windows says it protected your PC: click "More info", then "Run anyway".
 
 Help, pictures and the full list of features:
-https://github.com/PaulAtreides67/deathsmiles-iix-360-qol-patch
+https://github.com/PaulAtreides67/deathsmiles-ii-complete-edition
