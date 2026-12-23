@@ -25,7 +25,7 @@ Everything was tested on a real Xbox 360.
 | **Follett and Rosa in Arcade**<br><img src="screens/follett_rosa.gif" width="400"><br>Pick them on the character select screen like everyone else. | **Name entry**<br><img src="screens/initials.gif" width="400"><br>Enter your initials the way you do in the arcade. |
 | **Gallery**<br><img src="screens/gallery.gif" width="400"><br>Zoom in on all 51 pictures. | **Tsukaima Race level editor**<br><img src="screens/level_editor.gif" width="400"><br>Change a level, then play it right away. |
 | **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. | **Boss practice in every mode**<br><img src="screens/boss_practice.gif" width="400"><br>Straight from the training menu to the boss. |
-| **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run from the Arcade menu and watch it. | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. |
+| **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run and watch it. (Recorded with an earlier version: the list is now under OFFLINE RANKING.) | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. |
 | **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. | **Full-screen Arcade on 4:3 TVs**<br><img src="screens/full_screen.gif" width="400"><br>Turn on FULL SCREEN and the black bars are gone. |
 
 Recorded on a real Xbox 360, with loading times cut.
@@ -47,7 +47,7 @@ Recorded on a real Xbox 360, with loading times cut.
 
 That's it. The patcher never changes the game folder on your PC, so keep it as your backup.
 
-**Upgrading from 3.0?** Run the new patcher on the same original game folder you used for 3.0, then copy the new `COPY TO XBOX` folder over the game again.
+**Upgrading from 3.0 or 3.1?** Run the new patcher on the same original game folder you used last time, then copy the new `COPY TO XBOX` folder over the game again. If you already have 3.1, `default.xex` is the only file you need to copy.
 
 **Upgrading from 1.0 to 2.4?** Follow the same steps with the folder you patched last time. The patcher uses the `.bak` files in it, so don't delete them. If you no longer have those, use a fresh copy of the game. Your saves stay as they are.
 
@@ -112,13 +112,13 @@ The training menus of these two modes have a new **BOSS** row as well. Leave it 
 
 ### Replays (Arcade)
 
-When an Arcade game ends, the game offers to save a replay, just like the other modes do. To watch it, choose **REPLAY** in the Arcade menu and press A on the replay. You no longer need to be signed in to Xbox Live for this.
+When an Arcade game ends, the game offers to save a replay, just like the other modes do. To watch it, choose **OFFLINE RANKING** in the Arcade menu, then **REPLAY**, and press A on the replay. You don't need to be signed in to Xbox Live.
 
-Replays from Deathsmiles IIX and Arrange mode are easy to miss: you'll find them in that mode's menu under **OFFLINE RANKING**, then **REPLAY**.
+This is the same place where Deathsmiles IIX and Arrange mode keep their replays. Up to version 3.1, Arcade had its own REPLAY entry in the main menu instead. Replays you saved with those versions are still there.
 
 Replays no longer go out of step on the map after a Stage Clear screen, in any mode. Replays recorded with version 2.3 or 2.4 of this patch can still have that problem, because the mistake is in the recording.
 
-The online **SCORE ATTACK** entry, which needed Xbox Live, is no longer in the Arcade menu.
+The online **SCORE ATTACK** entry is back in the Arcade menu since version 3.2. It works as it does in the original game, so it needs a connection to Xbox Live.
 
 ### Arrange music (Arcade)
 

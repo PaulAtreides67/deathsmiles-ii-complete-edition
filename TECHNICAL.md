@@ -6,7 +6,7 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes, and `module/xbox360200.dll` (Tsukaima Race) has its editor unlocked.
 
-The patcher output is byte-identical to the build tested on hardware (3.1 = test 66).
+The patcher output is byte-identical to the build tested on hardware (3.2 = test 67b).
 
 ### Full-screen mode (`default.xex`)
 
@@ -19,7 +19,7 @@ The patcher output is byte-identical to the build tested on hardware (3.1 = test
 ### Arcade training (`default.xex` + `xbox360000.dll`)
 
 - The training scene in `default.xex` is shared by all modes (mode 0/1/2, Arcade = 2). Its init (`0x82135AE0`) and item text/edit code get hooks so Arcade has its own 11-row option list (PLAYER TYPE, FIELD, STAGE, BOSS, POWER UP, ITEM, TOTAL ITEM, LIFE STOCK, BOMB STOCK, GAME START, EXIT) and field list (A, B, C, D, H, Final, H-Final). Cave: `0x82598000`.
-- The Arcade menu's SCORE ATTACK row is replaced by TRAINING MENU (opens the training scene) and a REPLAY row is added (6 rows).
+- The Arcade menu gets a TRAINING MENU row that opens the training scene (6 rows: START 1P SIDE PLAY, OFFLINE RANKING, TRAINING MENU, SCORE ATTACK, OPTION, EXIT). SCORE ATTACK is the stock online menu; versions 2.0 to 3.1 had a REPLAY row in its place.
 - In `xbox360000.dll` (cave at `0x881EC000`), play type 5 (training) applies the settings: every stage-order entry is set to the chosen field, each field starts in its normal chapter slot (stage-order vtable slot `0x28` + the stage load hook; H/Final preload the `music2` bank), the stage start (`0x8803E610`) sets item counters, power-up, lives and bombs instead of halving the total, and hides NOW LOADING. Character select is skipped (the select UI's curtain calls are replayed), the run starts without the chapter card (complete mode 2), and a clear ends the run the way X mode's training does.
 
 ### Follett and Rosa in Arcade (`xbox360000.dll`)
@@ -52,9 +52,9 @@ The same method in `xbox360100.dll` / `xbox360300.dll` (scan calls at `0x88133DA
 
 ### Arcade replays
 
-Arcade already had a replay object (`pm+0x240C`, buffer `ctx+0x8128`) and shares the save/list UI with X mode (`DSAC` files), but it passed replay length 0 to ctx vfn `0x28` (`li r6,0` at `0x881B5AE4`), never entered the save hand-off state, and never opened replay blocks. The patch passes the length, routes the end of a normal run (state 8) through the hand-off state, restores X mode's two block calls (game task init and between stages, vfn 8), points the REPLAY row at the replay list (ranking scene subtype 3) and plays the chosen file with play type 2.
+Arcade already had a replay object (`pm+0x240C`, buffer `ctx+0x8128`) and shares the save/list UI with X mode (`DSAC` files), but it passed replay length 0 to ctx vfn `0x28` (`li r6,0` at `0x881B5AE4`), never entered the save hand-off state, and never opened replay blocks. The patch passes the length, routes the end of a normal run (state 8) through the hand-off state, and restores X mode's two block calls (game task init and between stages, vfn 8).
 
-The replay list is the online menu's scene, which asks for a signed-in profile and the "user content" privilege; both checks are answered with yes for Arcade's list.
+OFFLINE RANKING (menu state 8, `0x8213AB34`) opens the submenu X and Arrange already use (`0x82605890`: RANKING, REPLAY, EXIT). Its REPLAY row is the ranking scene with subtype 2, which lists the local `DSACREPLAY` files and has no Xbox Live checks. Versions 2.0 to 3.1 used the online menu's list (subtype 3) and answered its sign-in and "user content" checks with yes.
 
 ### Arrange music
 
