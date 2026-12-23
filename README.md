@@ -25,7 +25,7 @@ Everything was tested on a real Xbox 360.
 | **Follett and Rosa in Arcade**<br><img src="screens/follett_rosa.gif" width="400"><br>Pick them on the character select screen like everyone else. | **Name entry**<br><img src="screens/initials.gif" width="400"><br>Enter your initials the way you do in the arcade. |
 | **Gallery**<br><img src="screens/gallery.gif" width="400"><br>Zoom in on all 51 pictures. | **Tsukaima Race level editor**<br><img src="screens/level_editor.gif" width="400"><br>Change a level, then play it right away. |
 | **Arcade training mode**<br><img src="screens/training.gif" width="400"><br>Set up your practice run and play. | **Boss practice in every mode**<br><img src="screens/boss_practice.gif" width="400"><br>Straight from the training menu to the boss. |
-| **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Pick a saved run and watch it. (Recorded with an earlier version: the list is now under OFFLINE RANKING.) | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. |
+| **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Open OFFLINE RANKING, then REPLAY, and watch a saved run. | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. |
 | **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. | **Full-screen Arcade on 4:3 TVs**<br><img src="screens/full_screen.gif" width="400"><br>Turn on FULL SCREEN and the black bars are gone. |
 
 Recorded on a real Xbox 360, with loading times cut.
