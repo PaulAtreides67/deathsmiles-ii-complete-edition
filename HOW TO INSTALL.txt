@@ -1,4 +1,4 @@
-Deathsmiles II Complete Edition 3.0
+Deathsmiles II Complete Edition 3.1
 ===================================
 
 You need an RGH/JTAG Xbox 360, your own copy of Deathsmiles IIX and its title update file:
@@ -12,6 +12,8 @@ You need an RGH/JTAG Xbox 360, your own copy of Deathsmiles IIX and its title up
 4. In Aurora or FSD, turn off the title update for Deathsmiles IIX.
 
 Your game folder on the PC is never changed. Keep it as your backup.
+
+Upgrading from 3.0: do the same again with your original game folder.
 
 If Windows says it protected your PC: click "More info", then "Run anyway".
 

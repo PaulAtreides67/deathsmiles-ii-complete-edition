@@ -6,7 +6,7 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes, and `module/xbox360200.dll` (Tsukaima Race) has its editor unlocked.
 
-The patcher output is byte-identical to the build tested on hardware (3.0 = test 61).
+The patcher output is byte-identical to the build tested on hardware (3.1 = test 66).
 
 ### Full-screen mode (`default.xex`)
 
@@ -25,12 +25,14 @@ The patcher output is byte-identical to the build tested on hardware (3.0 = test
 ### Follett and Rosa in Arcade (`xbox360000.dll`)
 
 - The Arcade module gets 8 extra 64 KB pages (`0x88D70000`-`0x88DEFFFF`) with the two girls' shot, familiar and character code and data. They are taken from the player's own `xbox360100.dll` (X mode) and relocated; item kinds, ring rules, draw-item offsets and lock-on behaviour are changed to Arcade's.
-- Tables per character become 6 entries long (select, voices, portraits, map figures, score card, ranking, endings). Talks and endings are X mode's scripts converted to Arcade's commands.
+- Tables per character become 6 entries long (select, voices, portraits, map figures, score card, ranking, endings). Talks and endings are X mode's scripts converted to Arcade's commands. Their bombs use X mode's pictures and colours.
 - New resource packages: `DSD521` (scene 3, normal music), `DSD501` (scene 3, arrange music), `DSD522` (character select), `DSD523` (sound bank with the name entry song).
 
 ### Name entry
 
-The stock entry scene is still in the module, but the console version jumps over it (card scene state 2 -> 3). It is entered again, and the board, the turning cards and the letter animation are drawn as sprites, because the original's shader file is not on the disc.
+The stock entry scene is still in the module, but the console version jumps over it (card scene state 2 -> 3). It is entered again, and the board, the turning cards and the letter animation are drawn as sprites, because the original's shader file is not on the disc. The portraits on the finished cards are drawn 1:1 from larger pictures, because the enlarged card takes the nearest pixel.
+
+X and Arrange have the same scene with the same jump, so they get the same entry (`xbox360100.dll` and `xbox360300.dll` each get one extra code page and one extra data page). Their packages are `DSD524` (`DSD007` plus the board's pictures), `DSD525` and `DSD526` (`DSD049` / `DSD052` with the name entry song). The stock scene draws 3000 snowflakes per frame, most of them hidden behind the room or the first card. Those are now skipped, which brings the screen back to full speed.
 
 ### Gallery (`default.xex`)
 
@@ -70,7 +72,7 @@ The stage-end task loads the card's scene ("complete": 7 in X and Arrange, 6 in 
 
 ## How the files are built
 
-- `ds2_patch.json`: for each program file the changed bytes against the title-updated image. For `xbox360000.dll` also the pieces copied from the player's `xbox360100.dll` ("copies") and the header changes for the extra pages.
+- `ds2_patch.json`: for each program file the changed bytes against the title-updated image. For the files with extra pages (`xbox360000.dll`, `xbox360100.dll`, `xbox360300.dll`) also the pieces copied from the player's own modules ("copies") and the header changes.
 - `ds2_data.bin` (a zip with `files.json` and `new.bin`): each `res` file as a list of pieces. `f` = part of a game file, `p` = part of an unpacked picture inside a game file, `n` = new data. It is 25 MB, so it is not in the repository: take it from the source zip on the Releases page.
 - Every source file and every result is checked by SHA-1. Nothing is left in the output folder if a check fails.
 
