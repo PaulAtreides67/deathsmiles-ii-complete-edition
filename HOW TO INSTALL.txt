@@ -1,4 +1,4 @@
-Deathsmiles II Complete Edition 3.2
+Deathsmiles II Complete Edition 3.3
 ===================================
 
 You need an RGH/JTAG Xbox 360, your own copy of Deathsmiles IIX and its title update file:
@@ -13,8 +13,8 @@ You need an RGH/JTAG Xbox 360, your own copy of Deathsmiles IIX and its title up
 
 Your game folder on the PC is never changed. Keep it as your backup.
 
-Upgrading from 3.0 or 3.1: do the same again with your original game folder.
-If you already have 3.1, default.xex is the only file you need to copy to the console.
+Upgrading from 3.0, 3.1 or 3.2: do the same again with your original game folder.
+If you already have 3.1 or 3.2, you only need to copy default.xex and module\xbox360000.dll to the console.
 
 If Windows says it protected your PC: click "More info", then "Run anyway".
 

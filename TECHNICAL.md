@@ -6,7 +6,7 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes, and `module/xbox360200.dll` (Tsukaima Race) has its editor unlocked.
 
-The patcher output is byte-identical to the build tested on hardware (3.2 = test 67b).
+The patcher output is byte-identical to the build tested on hardware (3.3 = test 69).
 
 ### Full-screen mode (`default.xex`)
 
@@ -36,7 +36,7 @@ X and Arrange have the same scene with the same jump, so they get the same entry
 
 ### Gallery (`default.xex`)
 
-A row in the EXTRA menu with its own small scene. `res/gallery.bin` holds 51 DXT5 pictures (byte pairs swapped, each at a multiple of 4096), read one at a time in strips into one 2624 x 1456 texture. `res/galpic.bin` is the scene's package.
+A row in the EXTRA menu with its own small scene. `res/gallery.bin` holds 51 DXT5 pictures (byte pairs swapped, each at a multiple of 4096), read one at a time in strips into one 2624 x 1456 texture. `res/galpic.bin` is the scene's package. B pressed while the package loads is remembered, and the scene closes as soon as the load is over.
 
 ### Level editor (`xbox360200.dll`)
 
@@ -55,6 +55,8 @@ The same method in `xbox360100.dll` / `xbox360300.dll` (scan calls at `0x88133DA
 Arcade already had a replay object (`pm+0x240C`, buffer `ctx+0x8128`) and shares the save/list UI with X mode (`DSAC` files), but it passed replay length 0 to ctx vfn `0x28` (`li r6,0` at `0x881B5AE4`), never entered the save hand-off state, and never opened replay blocks. The patch passes the length, routes the end of a normal run (state 8) through the hand-off state, and restores X mode's two block calls (game task init and between stages, vfn 8).
 
 OFFLINE RANKING (menu state 8, `0x8213AB34`) opens the submenu X and Arrange already use (`0x82605890`: RANKING, REPLAY, EXIT). Its REPLAY row is the ranking scene with subtype 2, which lists the local `DSACREPLAY` files and has no Xbox Live checks. Versions 2.0 to 3.1 used the online menu's list (subtype 3) and answered its sign-in and "user content" checks with yes.
+
+The Arcade module read some fields of new objects without ever setting them (in the bomb object, `+0x2FC` and `+0x1B0E`, and word 0 of the object request set up at `0x88073320`), so a replay could take a different path than the recording. Since 3.3 the module's allocator (`0x881D8C3C`) returns cleared memory and the request word is set to 0. X and Arrange set these fields themselves.
 
 ### Arrange music
 

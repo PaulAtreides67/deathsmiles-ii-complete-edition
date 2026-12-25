@@ -47,7 +47,7 @@ Recorded on a real Xbox 360, with loading times cut.
 
 That's it. The patcher never changes the game folder on your PC, so keep it as your backup.
 
-**Upgrading from 3.0 or 3.1?** Run the new patcher on the same original game folder you used last time, then copy the new `COPY TO XBOX` folder over the game again. If you already have 3.1, `default.xex` is the only file you need to copy.
+**Upgrading from 3.0, 3.1 or 3.2?** Run the new patcher on the same original game folder you used last time, then copy the new `COPY TO XBOX` folder over the game again. If you already have 3.1 or 3.2, you only need to copy `default.xex` and `module\xbox360000.dll`.
 
 **Upgrading from 1.0 to 2.4?** Follow the same steps with the folder you patched last time. The patcher uses the `.bak` files in it, so don't delete them. If you no longer have those, use a fresh copy of the game. Your saves stay as they are.
 
@@ -81,7 +81,7 @@ Open **EXTRA** and choose **GALLERY**. All 51 pictures are open from the start: 
 | D-pad or left stick | Move around while zoomed in |
 | X | Show the whole picture again |
 | Y | Show or hide the button help |
-| B | Back to the menu |
+| B | Back to the menu, even while the gallery is still loading |
 
 ### Tsukaima Race level editor
 
@@ -117,6 +117,8 @@ When an Arcade game ends, the game offers to save a replay, just like the other 
 This is the same place where Deathsmiles IIX and Arrange mode keep their replays. Up to version 3.1, Arcade had its own REPLAY entry in the main menu instead. Replays you saved with those versions are still there.
 
 Replays no longer go out of step on the map after a Stage Clear screen, in any mode. Replays recorded with version 2.3 or 2.4 of this patch can still have that problem, because the mistake is in the recording.
+
+Version 3.3 fixes two more faults that could make an Arcade replay drift away from the run you played. Arcade replays saved with an older version still open, but some of them may play out differently now.
 
 The online **SCORE ATTACK** entry is back in the Arcade menu since version 3.2. It works as it does in the original game, so it needs a connection to Xbox Live.
 

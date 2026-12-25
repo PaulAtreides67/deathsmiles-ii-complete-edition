@@ -40,8 +40,12 @@ def sha1(b):
 
 
 def read(path):
-    with open(path, "rb") as f:
-        return f.read()
+    try:
+        with open(path, "rb") as f:
+            return f.read()
+    except PermissionError:
+        raise Problem("Windows did not allow reading this file:\n  %s\n"
+                      "Close any program that is using it and try again." % path)
 
 
 def local(folder, key):
@@ -154,11 +158,11 @@ def run(args):
         raise Problem("ds2_data.bin is missing. It is part of the download on the Releases page.")
     game = find_game(args[0] if args else None)
     print("Game folder: %s" % game)
-    title_update = find_title_update(game, args[1] if len(args) > 1 else None, patch["tu_sha1"])
-
     out = os.path.join(PROGRAM_DIR, OUT_NAME)
     if os.path.normcase(os.path.realpath(out)) == os.path.normcase(os.path.realpath(game)):
         raise Problem("That is the finished folder. Use the original game folder instead.")
+    title_update = find_title_update(game, args[1] if len(args) > 1 else None, patch["tu_sha1"])
+
     with zipfile.ZipFile(io.BytesIO(read(data))) as z:
         res = json.loads(z.read("files.json"))
         new = z.read("new.bin")
@@ -202,7 +206,12 @@ def run(args):
             keep(key, done)
         keep(MAPS_NOTE, MAPS_TEXT)
         for path in pending:
-            os.replace(path + ".tmp", path)
+            try:
+                os.replace(path + ".tmp", path)
+            except OSError:
+                raise Problem("This file could not be replaced:\n  %s\n"
+                              "The %s folder is not complete now, so don't copy it to your console.\n"
+                              "Close any program that is using the file, delete that folder and run the patcher again." % (path, OUT_NAME))
     except BaseException:
         print()
         for path in pending:
