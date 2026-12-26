@@ -2,6 +2,7 @@
 
   python stfs.py <package> <outdir>
 
+Ported from Xenia, Copyright 2020 Ben Vanik, BSD license: see THIRD_PARTY_LICENSES.txt.
 Port of Xenia's STFS reader (xenia-project/xenia, master):
   src/xenia/vfs/devices/stfs_container_device.cc
     ReadHeaderAndVerify  (block_step / blocks_per_hash_table_)  line 162
@@ -58,7 +59,7 @@ class Entry:
         self.is_dir = is_dir
         self.size = 0
         self.children = []
-        self.blocks = []  # list of (file offset, byte count) for data blocks, in order
+        self.blocks = []  # (file offset, byte count, block number) of each data block, in order
         self.start_block = None
 
     def path(self):
@@ -72,7 +73,6 @@ class Entry:
 
 class Stfs:
     def __init__(self, path):
-        self.path = path
         self.f = open(path, 'rb')
         hdr = self.f.read(HEADER_STRUCT_SIZE)
         if len(hdr) < 0x344 or hdr[0:4] not in MAGICS:
@@ -80,15 +80,12 @@ class Stfs:
         self.magic = hdr[0:4]
         self.header_size = struct.unpack('>I', hdr[0x340:0x344])[0]
         self.content_type = struct.unpack('>I', hdr[0x344:0x348])[0]
-        self.exec_info = hdr[0x354:0x36C]
         vd = 0x379  # volume_descriptor (metadata base 0x344 + 0x35)
-        self.vd_len = hdr[vd]
         self.read_only = hdr[vd + 2] & 1
         self.root_active = (hdr[vd + 2] >> 1) & 1
         self.file_table_block_count = struct.unpack('<H', hdr[vd + 3:vd + 5])[0]
         self.file_table_block = u24le(hdr[vd + 5:vd + 8])
         self.total_blocks = struct.unpack('>I', hdr[vd + 0x1C:vd + 0x20])[0]
-        self.data_file_count = struct.unpack('>I', hdr[0x344 + 0x59:0x344 + 0x5D])[0]
         self.volume_type = struct.unpack('>I', hdr[0x344 + 0x65:0x344 + 0x69])[0]
         if self.volume_type != 0:
             raise ValueError('SVOD packages are not handled by this tool (volume_type %d)' % self.volume_type)
@@ -97,7 +94,6 @@ class Stfs:
         self.step0 = BLOCKS_PER_LEVEL[0] + self.bpht
         self.step1 = BLOCKS_PER_LEVEL[1] + (BLOCKS_PER_LEVEL[0] + 1) * self.bpht
         self.cache = {}
-        self.file_size = os.fstat(self.f.fileno()).st_size
         self.hash_checks = [0, 0]  # [matching, total] data-block SHA-1 checks
 
     # ---- address arithmetic (ported) ----
@@ -189,7 +185,6 @@ class Stfs:
                 is_dir = bool((flags >> 7) & 1)
                 name = e[0:name_len].decode('latin-1')
                 ent = Entry(name, parent, is_dir)
-                ent.valid_blocks = u24le(e[0x29:0x2C])
                 ent.allocated_blocks = u24le(e[0x2C:0x2F])
                 ent.start_block = u24le(e[0x2F:0x32])
                 ent.size = struct.unpack('>I', e[0x34:0x38])[0]
@@ -252,7 +247,10 @@ def main(argv):
     files = 0
     for ent in walk(root):
         rel = ent.path()
-        dst = os.path.join(outdir, *rel.split('/'))
+        parts = rel.replace('\\', '/').split('/')
+        if any(p in ('', '.', '..') or ':' in p for p in parts):
+            raise ValueError('unsafe path in package: %r' % rel)
+        dst = os.path.join(outdir, *parts)
         if ent.is_dir:
             os.makedirs(dst, exist_ok=True)
             print('  [dir]  %s/' % rel)

@@ -2,6 +2,7 @@
 
   python xexpatch.py <base.xex> <patch.xexp> <out_image.bin> [<out_header.bin>]
 
+Ported from Xenia, Copyright 2021 Ben Vanik, BSD license: see THIRD_PARTY_LICENSES.txt.
 Port of Xenia's delta patch path (xenia-project/xenia master):
   src/xenia/cpu/xex_module.cc
     XexModule::ApplyPatch (line 200): header delta at 250-297, key derivation at 330-350,
@@ -68,7 +69,10 @@ def lzxdelta_apply_patch(recs, dest, window_size):
 
 
 def apply_patch(base_xex, patch_xexp):
-    """Returns (target_header bytes, target_image bytes, info dict)."""
+    """Returns (target_header bytes, target_image bytes, info dict).
+
+    A base signature that doesn't match the patch does not raise; info['signature_digest_match']
+    is False then."""
     base = Xex2(base_xex)
     base_sec = base.security()
     base_image, _ = unpack_basic(base_xex)
@@ -83,6 +87,8 @@ def apply_patch(base_xex, patch_xexp):
         raise PatchError('no delta patch descriptor (opt 0x5FF)')
     ph = patch.header
     pff = patch.file_format()
+    if pff is None or pff['compression'] != COMP_DELTA:
+        raise PatchError('patch is not delta-compressed')
     window = pff['window_size']
     desc = {
         'size': be32(ph, pd),
@@ -186,7 +192,6 @@ def apply_patch(base_xex, patch_xexp):
         'window': window,
         'delta_blocks': nblocks,
         'signature_digest_match': sig_ok,
-        'image_key_check': 'ok',
     }
     return bytes(H), bytes(img[:new_image_size]), info
 

@@ -2,8 +2,8 @@
 
   python xexverify.py <header.bin or .xex> <image.bin>
 
-Chain (the scheme written by xsdk tools/elf2xex.py page_descriptors(), which boots on the user's
-console; see also xenia src/xenia/kernel/util/xex2_info.h xex2_page_descriptor / xex2_security_info):
+Chain (the scheme written by xsdk tools/elf2xex.py page_descriptors(), which boots on an RGH
+Xbox 360; see also xenia src/xenia/kernel/util/xex2_info.h xex2_page_descriptor / xex2_security_info):
   Descriptors are 24-byte records at security_info + 0x184: be32 value (page_count << 4 | info) and
   a 20-byte digest. Block i is the page_count(i) pages of the loaded image, in order, followed by its
   own 24-byte descriptor. The digest of block i is SHA1(block i data || descriptor i bytes).
@@ -87,4 +87,7 @@ def main(hdr_path, img_path):
 
 
 if __name__ == '__main__':
-    sys.exit(main(*sys.argv[1:3]))
+    if len(sys.argv) != 3:
+        print(__doc__)
+        sys.exit(2)
+    sys.exit(main(*sys.argv[1:]))

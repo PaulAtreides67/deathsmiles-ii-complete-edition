@@ -18,7 +18,9 @@ def _apply(buf, runs):
 
 
 def build_image(image, info, images):
-    """Program image: the title-updated image, made longer if needed, pieces of the other program files, then the changed bytes."""
+    """Program image: the title-updated image, made longer if needed, pieces of the other program files, then the changed bytes.
+
+    images holds this file and those built before it, so ds2_patch.json must list a file after every file it copies from."""
     out = bytearray(image) + bytes(info["size"] - len(image))
     for at, name, src, n in info["copies"]:
         out[at:at + n] = images[name][src:src + n]

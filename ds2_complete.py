@@ -78,6 +78,8 @@ def find_game(arg):
 def find_title_update(game, arg, want):
     if arg:
         paths = [os.path.abspath(arg)]
+        if not os.path.isfile(paths[0]):
+            raise Problem("There is no title update file at:\n  %s" % paths[0])
     else:
         paths = [os.path.join(PROGRAM_DIR, n) for n in os.listdir(PROGRAM_DIR)]
         for folder, _dirs, names in os.walk(game):
@@ -98,7 +100,7 @@ def read_title_update(path, patch):
     out = {info["patch"]: package.read_file(entries[info["patch"]], verify=True) for info in patch["files"].values()}
     good, total = package.hash_checks
     if not total or good != total:
-        raise Problem("The title update file is damaged. Copy it from the console again.")
+        raise RuntimeError("title update block check failed")     # its SHA-1 was right, so the file is good
     return out
 
 
@@ -155,7 +157,8 @@ def run(args):
     print("%s %s\n" % (patch["name"], patch["version"]))
     data = os.path.join(HERE, "ds2_data.bin")
     if not os.path.isfile(data):
-        raise Problem("ds2_data.bin is missing. It is part of the download on the Releases page.")
+        raise Problem("ds2_data.bin is missing. Take it from the source zip on the Releases page and put it next to "
+                      "ds2_complete.py.")
     game = find_game(args[0] if args else None)
     print("Game folder: %s" % game)
     out = os.path.join(PROGRAM_DIR, OUT_NAME)

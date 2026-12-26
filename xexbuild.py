@@ -3,7 +3,7 @@
   python xexbuild.py <target_header.bin> <image.bin> <out.xex>
   build_xex(target_header, image) -> bytes   (header + image)
 
-The output uses the format xsdk's elf2xex writes and the user's console boots (elf2xex.py build_xex,
+The output uses the format xsdk's elf2xex writes and an RGH Xbox 360 boots (elf2xex.py build_xex,
 optional header 0x3FF): encryption NONE (0), compression BASIC (1), ONE block {data_size = len(image),
 zero_size = 0}. The file-format-info struct is written in place at its existing optional-header
 offset (>IHHII = 16, 0, 1, len(image), 0); the rest of the old struct is zeroed. No other header

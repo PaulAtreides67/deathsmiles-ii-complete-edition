@@ -114,7 +114,7 @@ The training menus of these two modes have a new **BOSS** row as well. Leave it 
 
 When an Arcade game ends, the game offers to save a replay, just like the other modes do. To watch it, choose **OFFLINE RANKING** in the Arcade menu, then **REPLAY**, and press A on the replay. You don't need to be signed in to Xbox Live.
 
-This is the same place where Deathsmiles IIX and Arrange mode keep their replays. Up to version 3.1, Arcade had its own REPLAY entry in the main menu instead. Replays you saved with those versions are still there.
+This is the same place where Deathsmiles IIX and Arrange mode keep their replays. Up to version 3.1, Arcade had its own REPLAY entry in the Arcade menu instead. Replays you saved with those versions are still there.
 
 Replays no longer go out of step on the map after a Stage Clear screen, in any mode. Replays recorded with version 2.3 or 2.4 of this patch can still have that problem, because the mistake is in the recording.
 
@@ -167,4 +167,4 @@ How the patch works, for developers: see [TECHNICAL.md](TECHNICAL.md).
 
 ## License
 
-The patcher's code is free to use and share under the MIT license (see `LICENSE`). The artwork belongs to CAVE. You need your own copy of the game: the patcher builds the new files from yours, and the download only adds what is new or edited, such as the gallery pictures.
+The patcher's code is free to use and share under the MIT license (see `LICENSE`), except the parts taken from other projects: `lzx.py` comes from libmspack (LGPL 2.1), `stfs.py` and `xexpatch.py` from Xenia (BSD). Their licenses are in `THIRD_PARTY_LICENSES.txt`. The artwork belongs to CAVE. You need your own copy of the game: the patcher builds the new files from yours, and the download only adds what is new or edited, such as the gallery pictures.

@@ -1,4 +1,4 @@
-"""xexcommon.py: XEX2 header, key and image helpers shared by xexunpack.py, xexpatch.py, xexverify.py.
+"""xexcommon.py: XEX2 header, key and image helpers shared by the other xex*.py files here.
 
 Offsets follow xenia-project/xenia src/xenia/kernel/util/xex2_info.h (xex2_header, xex2_security_info,
 xex2_opt_file_format_info, xex2_page_descriptor) and src/xenia/cpu/xex_module.cc:
@@ -12,13 +12,9 @@ import struct
 from Crypto.Cipher import AES
 
 RETAIL_KEY = bytes.fromhex('20B185A59D28FDC340583FBB0896BF91')
-DEVKIT_KEY = bytes(16)
 
 OPT_FILE_FORMAT_INFO = 0x000003FF
 OPT_DELTA_PATCH_DESCRIPTOR = 0x000005FF
-OPT_EXECUTION_INFO = 0x00040006
-OPT_ENTRY_POINT = 0x00010100
-OPT_IMAGE_BASE = 0x00010201
 
 ENC_NONE = 0
 ENC_NORMAL = 1
@@ -84,10 +80,6 @@ class Xex2:
             ff['first_block'] = (be32(header, off + 12), bytes(header[off + 16:off + 36]))
         return ff
 
-    def sec(self, header=None):
-        """Offsets into xex2_security_info (xex2_info.h); header defaults to the parsed header."""
-        return self.security_offset if header is None else be32(header, 0x10)
-
     def security(self, header=None):
         header = self.header if header is None else header
         s = be32(header, 0x10)
@@ -123,9 +115,9 @@ class Xex2:
 
 
 def unpack_basic(data):
-    """xexunpack's job: decrypt + basic-decompress the image of an XEX2 file into the loaded image.
-    Returns (image bytes, the parsed Xex2). Only the encryption/compression combinations seen in
-    retail XEX2 files are handled (NONE/NORMAL encryption, NONE/BASIC compression)."""
+    """Decrypt and decompress the image of an XEX2 file.
+    Returns (image bytes, the parsed Xex2). Handles NONE and NORMAL encryption with NONE and BASIC
+    compression; raises ValueError for anything else, including NORMAL (LZX) compression."""
     x = Xex2(data)
     ff = x.file_format()
     if ff is None:

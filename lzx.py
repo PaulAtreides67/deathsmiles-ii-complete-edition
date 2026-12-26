@@ -1,5 +1,8 @@
 """lzx.py: pure-Python LZX decoder with reference (delta) data, as used by XEX2 delta patches.
 
+Licensed under the GNU LGPL version 2.1, as libmspack is: (C) 2003-2014 Stuart Caie. The parts from
+Xenia's lzx.cc are Copyright 2013 Ben Vanik, BSD license. Both texts are in THIRD_PARTY_LICENSES.txt.
+
 Port of the decoder Xenia runs for XEX patches (xenia-project/xenia master):
   src/xenia/cpu/lzx.cc            lzx_decompress (line 96), lzxdelta_apply_patch (line 148)
   third_party/mspack/lzxd.c       lzxd_init (284), lzxd_read_lens (143), lzxd_decompress (399)
@@ -22,14 +25,12 @@ Differences from C that are deliberate:
 
 NUM_CHARS = 256
 MIN_MATCH = 2
-MAX_MATCH = 257
 NUM_PRIMARY_LENGTHS = 7
 NUM_SECONDARY_LENGTHS = 249
 FRAME_SIZE = 0x8000
 BLOCKTYPE_VERBATIM = 1
 BLOCKTYPE_ALIGNED = 2
 BLOCKTYPE_UNCOMPRESSED = 3
-PRETREE_TABLEBITS = 6
 MAINTREE_MAXSYMBOLS = NUM_CHARS + 290 * 8
 LENGTH_MAXSYMBOLS = NUM_SECONDARY_LENGTHS + 1
 ALIGNED_MAXSYMBOLS = 8
@@ -260,16 +261,22 @@ class _Decoder:
             z = pre.decode(b)
             if z == 17:
                 y = b.read(4) + 4
+                if x + y > len(lens):
+                    raise LzxError('code length run past table end')
                 for _ in range(y):
                     lens[x] = 0
                     x += 1
             elif z == 18:
                 y = b.read(5) + 20
+                if x + y > len(lens):
+                    raise LzxError('code length run past table end')
                 for _ in range(y):
                     lens[x] = 0
                     x += 1
             elif z == 19:
                 y = b.read(1) + 4
+                if x + y > len(lens):
+                    raise LzxError('code length run past table end')
                 z = pre.decode(b)
                 z = lens[x] - z
                 if z < 0:
@@ -283,8 +290,6 @@ class _Decoder:
                     z += 17
                 lens[x] = z
                 x += 1
-            if x > len(lens):
-                raise LzxError('code length run past table end')
 
     def read_block_header(self):
         b = self.bits
@@ -325,7 +330,8 @@ class _Decoder:
             raise LzxError('bad block type %d' % self.block_type)
 
     def run_compressed(self, this_run, aligned):
-        """Verbatim / aligned block body. Returns nothing; updates window_posn, R0..R2 and this_run."""
+        """Decode this_run bytes of a verbatim or aligned block. Updates window_posn and R0..R2.
+        Returns 0, or minus the number of bytes the last match ran past this_run."""
         b = self.bits
         w = self.window
         ws = self.window_size

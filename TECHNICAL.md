@@ -76,7 +76,7 @@ The stage-end task loads the card's scene ("complete": 7 in X and Arrange, 6 in 
 
 - `ds2_patch.json`: for each program file the changed bytes against the title-updated image. For the files with extra pages (`xbox360000.dll`, `xbox360100.dll`, `xbox360300.dll`) also the pieces copied from the player's own modules ("copies") and the header changes.
 - `ds2_data.bin` (a zip with `files.json` and `new.bin`): each `res` file as a list of pieces. `f` = part of a game file, `p` = part of an unpacked picture inside a game file, `n` = new data. It is 25 MB, so it is not in the repository: take it from the source zip on the Releases page.
-- Every source file and every result is checked by SHA-1. Nothing is left in the output folder if a check fails.
+- The title update, every source `res` file and every result are checked by SHA-1. A source program file is checked by its signature digest and the SHA-1 of its image after the title update. If a check fails, no file in the output folder is added or replaced. If moving the finished files into place fails, the folder can hold old and new files together.
 
 ## Running from source
 
@@ -94,9 +94,9 @@ The `.exe` is made with PyInstaller:
 | `ds2_patch.json` | patch data of the program files |
 | `ds2_data.bin` | patch data of the `res` files (Releases page only) |
 | `respatch.py` | puts the files together |
-| `dsdpkg.py` | reads and unpacks the game's `res/DSDnnn.bin` packages |
+| `dsdpkg.py` | reads the game's `res/DSDnnn.bin` packages and unpacks their files |
 | `stfs.py`, `lzx.py`, `xexcommon.py`, `xexpatch.py`, `xexbuild.py`, `xexverify.py` | STFS, LZX, and XEX2 format support |
 
 ## Credits
 
-XEX2, STFS, and LZX format details from the [xenia](https://github.com/xenia-project/xenia) project (ported, not run). The rebuilt `.xex` layout follows xsdk's `elf2xex`.
+XEX2, STFS, and LZX format details from the [xenia](https://github.com/xenia-project/xenia) project (ported, not run). The LZX decoder is a port of libmspack's. The rebuilt `.xex` layout follows xsdk's `elf2xex`.
