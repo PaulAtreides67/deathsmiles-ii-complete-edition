@@ -7,6 +7,7 @@ A fan patch that turns **Deathsmiles IIX** into the version it always should hav
 **[Download the patcher](../../releases/latest)** · [How to install](#how-to-install) · [Something went wrong?](#if-something-goes-wrong)
 
 - **Follett and Rosa in Arcade mode**, with their own dialogue, bombs and endings.
+- **The arcade machine's own start-up and demo loop**: rankings, opening, title screen and demo play, just like in the arcade.
 - **Training mode for Arcade**, and **boss practice in every mode**.
 - **Arcade replays** that you can save and watch, no Xbox Live needed.
 - **The arcade's name entry screen** is back in Arcade, Deathsmiles IIX and Arrange mode, with its music and animations.
@@ -28,7 +29,7 @@ Everything was tested on a real Xbox 360.
 | **Arcade replays**<br><img src="screens/replays.gif" width="400"><br>Open OFFLINE RANKING, then REPLAY, and watch a saved run. | **Arrange music in Arcade**<br><img src="screens/arrange_music.gif" width="400"><br>One setting switches Arcade to the arranged soundtrack. |
 | **Auto-fire fix**<br><img src="screens/auto_fire.gif" width="400"><br>RB/LB auto-fire keeps going, even when the screen fills up. | **Full-screen Arcade on 4:3 TVs**<br><img src="screens/full_screen.gif" width="400"><br>Turn on FULL SCREEN and the black bars are gone. |
 
-Recorded on a real Xbox 360, with loading times cut.
+Recorded on a real Xbox 360, with loading times cut. The gallery clip is from an older version: the gallery has a new look since 4.0.
 
 ## What you need
 
@@ -47,7 +48,7 @@ Recorded on a real Xbox 360, with loading times cut.
 
 That's it. The patcher never changes the game folder on your PC, so keep it as your backup.
 
-**Upgrading from 3.0, 3.1 or 3.2?** Run the new patcher on the same original game folder you used last time, then copy the new `COPY TO XBOX` folder over the game again. If you already have 3.1 or 3.2, you only need to copy `default.xex` and `module\xbox360000.dll`.
+**Upgrading from 3.0 to 3.3?** Run the new patcher on the same original game folder you used last time, then copy the new `COPY TO XBOX` folder over the game again. If you already have 3.1, 3.2 or 3.3, these five files are enough: `default.xex`, `module\xbox360000.dll`, `res\DSD501.bin`, `res\DSD521.bin` and `res\galpic.bin`.
 
 **Upgrading from 1.0 to 2.4?** Follow the same steps with the folder you patched last time. The patcher uses the `.bak` files in it, so don't delete them. If you no longer have those, use a fresh copy of the game. Your saves stay as they are.
 
@@ -65,13 +66,32 @@ That's it. The patcher never changes the game folder on your PC, so keep it as y
 
 The two girls who were missing from Arcade mode are now on the character select screen, in one-player and two-player games. They have their own dialogue, bombs, endings, score cards and ranking pages, and their shots follow Arcade's scoring rules.
 
+### The arcade loop (Arcade)
+
+New in 4.0: **START 1P SIDE PLAY** now starts Arcade mode the way the arcade machine does. After the loading screen you see the rankings, the CAVE logo, the opening, the title screen and a demo, and then it starts over with another character's demo. It's set to free play, so you can start a game whenever you like.
+
+| Button | What it does |
+|---|---|
+| START | Start a game |
+| A | Skip the rankings, the logo and the opening, and go to the title screen |
+| BACK | Return to the Arcade menu |
+
+When your game is over, the loop carries on. The title screen shows the difficulty and the scores you need for an extra life.
+
+A few more things now match arcade version 4.00:
+
+- The striped curtain after you press START moves at the arcade's speed.
+- The "ENEMY" arrows at the edge of the screen are back.
+- The rankings keep the initials you enter. Older scores without initials are listed as BLZ, and the scores themselves don't change.
+- The score card and the rankings say CLEAR when you finish a run.
+
 ### Name entry (Arcade, Deathsmiles IIX and Arrange mode)
 
 The console version skips the arcade's name entry screen. It's back after your run, with the letter board, the timer, the music and the animations of the arcade game. Since version 3.1 you get it in all three modes, and the character portraits on Arcade's score cards are sharper.
 
 ### Gallery
 
-Open **EXTRA** and choose **GALLERY**. All 51 pictures are open from the start: 11 from the game and 40 from the official art book.
+Open **EXTRA** and choose **GALLERY**. Since version 4.0 it looks and sounds like the game's other menus. All 51 pictures are open from the start: 11 from the game and 40 from the official art book.
 
 | Button | What it does |
 |---|---|
@@ -80,7 +100,7 @@ Open **EXTRA** and choose **GALLERY**. All 51 pictures are open from the start: 
 | LB / RB (hold) | Zoom out / in |
 | D-pad or left stick | Move around while zoomed in |
 | X | Show the whole picture again |
-| Y | Show or hide the button help |
+| Y | Show the picture alone on the whole screen, or go back |
 | B | Back to the menu, even while the gallery is still loading |
 
 ### Tsukaima Race level editor
@@ -115,6 +135,8 @@ The training menus of these two modes have a new **BOSS** row as well. Leave it 
 When an Arcade game ends, the game offers to save a replay, just like the other modes do. To watch it, choose **OFFLINE RANKING** in the Arcade menu, then **REPLAY**, and press A on the replay. You don't need to be signed in to Xbox Live.
 
 This is the same place where Deathsmiles IIX and Arrange mode keep their replays. Up to version 3.1, Arcade had its own REPLAY entry in the Arcade menu instead. Replays you saved with those versions are still there.
+
+Since version 4.0, the list shows your initials next to each new Arcade replay. Replays saved with an older version don't have them.
 
 Replays no longer go out of step on the map after a Stage Clear screen, in any mode. Replays recorded with version 2.3 or 2.4 of this patch can still have that problem, because the mistake is in the recording.
 
@@ -167,4 +189,4 @@ How the patch works, for developers: see [TECHNICAL.md](TECHNICAL.md).
 
 ## License
 
-The patcher's code is free to use and share under the MIT license (see `LICENSE`), except the parts taken from other projects: `lzx.py` comes from libmspack (LGPL 2.1), `stfs.py` and `xexpatch.py` from Xenia (BSD). Their licenses are in `THIRD_PARTY_LICENSES.txt`. The artwork belongs to CAVE. You need your own copy of the game: the patcher builds the new files from yours, and the download only adds what is new or edited, such as the gallery pictures.
+The patcher's code is free to use and share under the MIT license (see `LICENSE`), except the parts taken from other projects: `lzx.py` comes from libmspack (LGPL 2.1), `stfs.py` and `xexpatch.py` from Xenia (BSD). Their licenses are in `THIRD_PARTY_LICENSES.txt`. The artwork belongs to CAVE. You need your own copy of the game: the patcher builds the new files from yours, and the download only adds what is new or edited, such as the gallery pictures and four pictures from the arcade version.

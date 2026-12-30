@@ -6,7 +6,7 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes, and `module/xbox360200.dll` (Tsukaima Race) has its editor unlocked.
 
-The patcher output is byte-identical to the build tested on hardware (3.3 = test 69).
+The patcher output is byte-identical to the build tested on hardware (4.0 = test 85).
 
 ### Full-screen mode (`default.xex`)
 
@@ -24,9 +24,19 @@ The patcher output is byte-identical to the build tested on hardware (3.3 = test
 
 ### Follett and Rosa in Arcade (`xbox360000.dll`)
 
-- The Arcade module gets 8 extra 64 KB pages (`0x88D70000`-`0x88DEFFFF`) with the two girls' shot, familiar and character code and data. They are taken from the player's own `xbox360100.dll` (X mode) and relocated; item kinds, ring rules, draw-item offsets and lock-on behaviour are changed to Arcade's.
+- The Arcade module gets 10 extra 64 KB pages (`0x88D70000`-`0x88E0FFFF`), most of them with the two girls' shot, familiar and character code and data. They are taken from the player's own `xbox360100.dll` (X mode) and relocated; item kinds, ring rules, draw-item offsets and lock-on behaviour are changed to Arcade's.
 - Tables per character become 6 entries long (select, voices, portraits, map figures, score card, ranking, endings). Talks and endings are X mode's scripts converted to Arcade's commands. Their bombs use X mode's pictures and colours.
 - New resource packages: `DSD521` (scene 3, normal music), `DSD501` (scene 3, arrange music), `DSD522` (character select), `DSD523` (sound bank with the name entry song).
+
+### Arcade loop (`xbox360000.dll`)
+
+- The pages of the arcade's loop are still in the module: loading screen, ranking, CAVE logo, opening, title and the "Demonstration" banner. The console version never opens them. START in the Arcade menu now starts a loop that opens them in the arcade's order, with the coin line set to FREE PLAY.
+- The four demo recordings are in the module too, but in the wrong byte order. They play with the default options, as they were recorded. The player's own options are set again before a game.
+- Four pictures these pages need are not on the disc (`title_0`, `title_1`, `stage_clear_2`, `stage_clear_illust_5`). They come from the arcade version and are part of scene 3 (`DSD501`, `DSD521`).
+- Ranking cards: the arcade draws each card into a texture and puts it on a turning box. Here the finished card's sprites are moved and scaled to the same place, and the room is drawn over them to fade them out.
+- Curtain: the way it travels was 1.5 times too long for the number of frames (`0x881C4760`, `0x881C47A8`, `0x881C4804`), so it moved too fast. It also stays closed as long as in the arcade.
+- The console version left out the drawing of the "ENEMY" edge arrows and of the RANK / 1ST / 2ND lines on the title. Both are back.
+- The three initials are stored in the ranking and replay records (record `+0x18` = marker, `+0x1A` = letters).
 
 ### Name entry
 
@@ -36,7 +46,7 @@ X and Arrange have the same scene with the same jump, so they get the same entry
 
 ### Gallery (`default.xex`)
 
-A row in the EXTRA menu with its own small scene. `res/gallery.bin` holds 51 DXT5 pictures (byte pairs swapped, each at a multiple of 4096), read one at a time in strips into one 2624 x 1456 texture. `res/galpic.bin` is the scene's package. B pressed while the package loads is remembered, and the scene closes as soon as the load is over.
+A row in the EXTRA menu with its own small scene. `res/gallery.bin` holds 51 DXT5 pictures (byte pairs swapped, each at a multiple of 4096), read one at a time in strips into one 2624 x 1456 texture. `res/galpic.bin` is the scene's package. B pressed while the package loads is remembered, and the scene closes as soon as the load is over. Since 4.0 the scene uses the menu's background, font, help strip and sounds (code at `0x8259E000`).
 
 ### Level editor (`xbox360200.dll`)
 
@@ -75,7 +85,7 @@ The stage-end task loads the card's scene ("complete": 7 in X and Arrange, 6 in 
 ## How the files are built
 
 - `ds2_patch.json`: for each program file the changed bytes against the title-updated image. For the files with extra pages (`xbox360000.dll`, `xbox360100.dll`, `xbox360300.dll`) also the pieces copied from the player's own modules ("copies") and the header changes.
-- `ds2_data.bin` (a zip with `files.json` and `new.bin`): each `res` file as a list of pieces. `f` = part of a game file, `p` = part of an unpacked picture inside a game file, `n` = new data. It is 25 MB, so it is not in the repository: take it from the source zip on the Releases page.
+- `ds2_data.bin` (a zip with `files.json` and `new.bin`): each `res` file as a list of pieces. `f` = part of a game file, `p` = part of an unpacked picture inside a game file, `n` = new data. It is 26 MB, so it is not in the repository: take it from the source zip on the Releases page.
 - The title update, every source `res` file and every result are checked by SHA-1. A source program file is checked by its signature digest and the SHA-1 of its image after the title update. If a check fails, no file in the output folder is added or replaced. If moving the finished files into place fails, the folder can hold old and new files together.
 
 ## Running from source
