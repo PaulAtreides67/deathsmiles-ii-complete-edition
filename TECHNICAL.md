@@ -6,7 +6,7 @@ For players, everything you need is in the [README](README.md).
 
 Title update 1.0.1.0 is built in: the patcher applies the title update to `default.xex` and the 4 module DLLs, so the title update must be disabled on the console afterwards. `default.xex`, `module/xbox360000.dll` (Arcade), `module/xbox360100.dll` (Deathsmiles IIX mode, "X" below) and `module/xbox360300.dll` (Arrange mode) get code changes, and `module/xbox360200.dll` (Tsukaima Race) has its editor unlocked.
 
-The patcher output is byte-identical to the build tested on hardware (4.0 = test 85).
+The patcher output is byte-identical to the build tested on hardware (4.1 = test 88).
 
 ### Full-screen mode (`default.xex`)
 
@@ -34,15 +34,18 @@ The patcher output is byte-identical to the build tested on hardware (4.0 = test
 - The four demo recordings are in the module too, but in the wrong byte order. They play with the default options, as they were recorded. The player's own options are set again before a game.
 - Four pictures these pages need are not on the disc (`title_0`, `title_1`, `stage_clear_2`, `stage_clear_illust_5`). They come from the arcade version and are part of scene 3 (`DSD501`, `DSD521`).
 - Ranking cards: the arcade draws each card into a texture and puts it on a turning box. Here the finished card's sprites are moved and scaled to the same place, and the room is drawn over them to fade them out.
+- Since 4.1 the ranking page has six cards instead of four (code at `0x881EF240`). Six cards don't fit at the arcade's size, so the group view is drawn at 3/4 of it. The demos still use only the four recorded characters. The layer step between neighbouring cards is 6 instead of 10 (`0x881A6838`, `0x881A6C24`): with six cards, a step of 10 gives the farthest card a negative layer, which the engine refuses without ever freeing the sprites.
 - Curtain: the way it travels was 1.5 times too long for the number of frames (`0x881C4760`, `0x881C47A8`, `0x881C4804`), so it moved too fast. It also stays closed as long as in the arcade.
 - The console version left out the drawing of the "ENEMY" edge arrows and of the RANK / 1ST / 2ND lines on the title. Both are back.
 - The three initials are stored in the ranking and replay records (record `+0x18` = marker, `+0x1A` = letters).
 
 ### Name entry
 
+Cave's original artwork for Rosa's card has no name on it. Since 4.1, ROSA is put together from the letters on Casper's and Follett's cards, in the Arcade picture (`fr_card_rosa.dds` in `DSD501` and `DSD521`) and in the one for X and Arrange (`score_card_rosa_00.dds` in `DSD524`).
+
 The stock entry scene is still in the module, but the console version jumps over it (card scene state 2 -> 3). It is entered again, and the board, the turning cards and the letter animation are drawn as sprites, because the original's shader file is not on the disc. The portraits on the finished cards are drawn 1:1 from larger pictures, because the enlarged card takes the nearest pixel.
 
-X and Arrange have the same scene with the same jump, so they get the same entry (`xbox360100.dll` and `xbox360300.dll` each get one extra code page and one extra data page). Their packages are `DSD524` (`DSD007` plus the board's pictures), `DSD525` and `DSD526` (`DSD049` / `DSD052` with the name entry song). The stock scene draws 3000 snowflakes per frame, most of them hidden behind the room or the first card. Those are now skipped, which brings the screen back to full speed.
+X and Arrange have the same scene with the same jump, so they get the same entry (`xbox360100.dll` and `xbox360300.dll` each get one extra code page and one extra data page). Their packages are `DSD524` (`DSD007` plus the board's pictures and Rosa's edited card), `DSD525` and `DSD526` (`DSD049` / `DSD052` with the name entry song). The stock scene draws 3000 snowflakes per frame, most of them hidden behind the room or the first card. Those are now skipped, which brings the screen back to full speed.
 
 ### Gallery (`default.xex`)
 

@@ -17,7 +17,7 @@ A fan patch that turns **Deathsmiles IIX** into the version it always should hav
 - **Fixes** for auto-fire, replays and the Stage Clear screen.
 - **Full-screen Arcade for 4:3 TVs.**
 
-Everything was tested on a real Xbox 360.
+Tested on a real Xbox 360.
 
 ## See it in action
 
@@ -48,9 +48,15 @@ Recorded on a real Xbox 360, with loading times cut. The gallery clip is from an
 
 That's it. The patcher never changes the game folder on your PC, so keep it as your backup.
 
-**Upgrading from 3.0 to 3.3?** Run the new patcher on the same original game folder you used last time, then copy the new `COPY TO XBOX` folder over the game again. If you already have 3.1, 3.2 or 3.3, these five files are enough: `default.xex`, `module\xbox360000.dll`, `res\DSD501.bin`, `res\DSD521.bin` and `res\galpic.bin`.
+**Upgrading from 3.0 or later?** Run the new patcher on the same original game folder you used last time, then copy the new `COPY TO XBOX` folder over the game again. To save time, you can copy just these files from `COPY TO XBOX`, keeping them in the same folders:
 
-**Upgrading from 1.0 to 2.4?** Follow the same steps with the folder you patched last time. The patcher uses the `.bak` files in it, so don't delete them. If you no longer have those, use a fresh copy of the game. Your saves stay as they are.
+- **From 4.0:** `module\xbox360000.dll`, `res\DSD501.bin`, `res\DSD521.bin` and `res\DSD524.bin`.
+- **From 3.1, 3.2 or 3.3:** the same four files, plus `default.xex` and `res\galpic.bin`.
+- **From 3.0:** copy everything.
+
+**Upgrading from 1.0 to 2.4?** Run the new patcher on the folder you patched last time, then copy everything inside `COPY TO XBOX` over the game on your console. The patcher uses the `.bak` files in your folder, so don't delete them. If you no longer have those, use a fresh, unpatched copy from your game disc.
+
+Upgrading doesn't affect your saves.
 
 ## If something goes wrong
 
@@ -66,15 +72,19 @@ That's it. The patcher never changes the game folder on your PC, so keep it as y
 
 The two girls who were missing from Arcade mode are now on the character select screen, in one-player and two-player games. They have their own dialogue, bombs, endings, score cards and ranking pages, and their shots follow Arcade's scoring rules.
 
+The original game never put a name on Rosa's score card. Since version 4.1 it says ROSA at the bottom, in the same lettering as the other girls' cards. You'll see it in Arcade, Deathsmiles IIX and Arrange mode.
+
 ### The arcade loop (Arcade)
 
-New in 4.0: **START 1P SIDE PLAY** now starts Arcade mode the way the arcade machine does. After the loading screen you see the rankings, the CAVE logo, the opening, the title screen and a demo, and then it starts over with another character's demo. It's set to free play, so you can start a game whenever you like.
+Since version 4.0, **START 1P SIDE PLAY** starts Arcade mode the way the arcade machine does. After the loading screen you see the rankings, the CAVE logo, the opening, the title screen and a demo, and then it starts over with another character's demo. It's set to free play, so you can start a game whenever you like.
 
 | Button | What it does |
 |---|---|
 | START | Start a game |
 | A | Skip the rankings, the logo and the opening, and go to the title screen |
 | BACK | Return to the Arcade menu |
+
+New in 4.1: **Follett and Rosa are in the loop's Score Ranking too.** All six girls are on the ranking page, and each one has her own top ten. The demo still features only the arcade's original four girls.
 
 When your game is over, the loop carries on. The title screen shows the difficulty and the scores you need for an extra life.
 

@@ -88,7 +88,7 @@ def find_title_update(game, arg, want):
     for p in paths:
         if os.path.isfile(p) and sha1(read(p)) == want:
             return p
-    raise Problem(("The title update file in the game folder is not the right one or is damaged.\n" if paths else
+    raise Problem(("The title update file is not the right one or is damaged.\n" if paths else
                    "The title update file is missing.\n")
                   + "Copy this file from your console into the game folder and try again:\n  %s\n"
                     "It is in Content\\0000000000000000\\435A07D9\\000B0000\\ on the console." % TU_NAME)
@@ -208,13 +208,17 @@ def run(args):
                 raise RuntimeError("check failed: " + key)
             keep(key, done)
         keep(MAPS_NOTE, MAPS_TEXT)
-        for path in pending:
-            try:
-                os.replace(path + ".tmp", path)
-            except OSError:
-                raise Problem("This file could not be replaced:\n  %s\n"
-                              "The %s folder is not complete now, so don't copy it to your console.\n"
-                              "Close any program that is using the file, delete that folder and run the patcher again." % (path, OUT_NAME))
+        try:
+            for path in pending:
+                try:
+                    os.replace(path + ".tmp", path)
+                except OSError:
+                    raise Problem("This file could not be replaced:\n  %s\n"
+                                  "The %s folder is not complete now, so don't copy it to your console.\n"
+                                  "Close any program that is using the file, delete that folder and run the patcher again." % (path, OUT_NAME))
+        except KeyboardInterrupt:
+            raise Problem("Stopped while the files were being replaced. The %s folder is not complete now, so don't copy it to "
+                          "your console.\nDelete that folder and run the patcher again." % OUT_NAME)
     except BaseException:
         print()
         for path in pending:
